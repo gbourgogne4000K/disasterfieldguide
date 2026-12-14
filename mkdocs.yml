@@ -1,0 +1,970 @@
+site_name: Disaster Field Guide
+site_url: https://disasterfieldguide.org/
+site_description: >-
+  Free operational guide for Rotary clubs to prepare for and respond to disasters
+  on their own — the first 72 hours, emergency funds, disaster cards and forms.
+  Read online or download the PDF in 15 languages.
+site_author: Guillaume Bourgogne
+
+# ---------------------------------------------------------------------------
+# Theme — Material for MkDocs (wiki-style: search, nav, dark mode, multilingual)
+# ---------------------------------------------------------------------------
+theme:
+  name: material
+  language: en
+  custom_dir: overrides
+  # Couleurs alignées sur la charte officielle Rotary International :
+  # Royal Blue #17458f · Azure #0067c8 · Sky Blue #00a2e0 · Gold #f7a81b.
+  # Material n'a pas de palette « Rotary » native : on choisit les classes les
+  # plus proches (blue / amber) puis on cale les hex exacts dans extra.css.
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+# ---------------------------------------------------------------------------
+# Plugins
+# ---------------------------------------------------------------------------
+plugins:
+  - search
+  # i18n is enabled once the EN/FR/JP page trees are generated.
+  # - i18n:
+  #     docs_structure: folder
+  #     languages:
+  #       - locale: en
+  #         default: true
+  #         name: English
+  #       - locale: fr
+  #         name: Français
+  #       - locale: ja
+  #         name: 日本語
+
+# ---------------------------------------------------------------------------
+# Markdown extensions (admonitions, checklists, tables — matches the book tone)
+# ---------------------------------------------------------------------------
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      # Schémas Mermaid (section Bonus) : rendus côté navigateur par Material.
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+# ---------------------------------------------------------------------------
+# Navigation — populated by build_site.py from the book chapters.
+# This is the hand-written shell; chapter pages are generated under docs/.
+# ---------------------------------------------------------------------------
+nav:
+  - Home: index.md
+  - Download (PDF): downloads.md
+  - Presentations: presentation/index.md
+  - Country cards: country-cards/index.md
+  - The Guide (EN):
+    - "Preface, Two clubs, one same storm": guides/disaster-field-guide/en/chapters/preface-two-clubs.md
+    - "Toolbox": guides/disaster-field-guide/en/chapters/toolbox.md
+    - "Overview": guides/disaster-field-guide/index.md
+    - "Before you read — work-in-progress edition": guides/disaster-field-guide/en/chapters/prototype-notice-en.md
+    - "Opening":
+      - "Chapter 0, Doctrine and Minimum Standard": guides/disaster-field-guide/en/chapters/ch00-doctrine-minimum-standard.md
+    - "Part I — Understand":
+      - "Chapter 1, Why this book": guides/disaster-field-guide/en/chapters/ch01-why-this-book.md
+      - "Chapter 2, The Rotary ecosystem for disaster response": guides/disaster-field-guide/en/chapters/ch02-rotary-ecosystem.md
+      - "Chapter 3, Know your risks": guides/disaster-field-guide/en/chapters/ch03-know-your-risks.md
+      - "Chapter 4, Humanitarian principles and limits of action": guides/disaster-field-guide/en/chapters/ch04-humanitarian-principles.md
+    - "Part II — Prepare":
+      - "Chapter 5, The club response structure": guides/disaster-field-guide/en/chapters/ch05-club-response-structure.md
+      - "Chapter 6, Personal preparation of the Rotarian": guides/disaster-field-guide/en/chapters/ch06-personal-preparation.md
+      - "Chapter 7, Inventorying the club's capital": guides/disaster-field-guide/en/chapters/ch07-club-capital.md
+      - "Chapter 8, Emergency communication": guides/disaster-field-guide/en/chapters/ch08-emergency-communication.md
+      - "Chapter 9, Activate your networks before the disaster": guides/disaster-field-guide/en/chapters/ch09-activate-networks-before.md
+      - "Chapter 10, Train and practice": guides/disaster-field-guide/en/chapters/ch10-train-practice.md
+      - "Chapter 11, Club Emergency Fund": guides/disaster-field-guide/en/chapters/ch11-emergency-fund.md
+    - "Part III — Act":
+      - "Chapter 12, The Five Steps of the First Hours": guides/disaster-field-guide/en/chapters/ch12-five-steps-first-hours.md
+      - "Chapter 13, Immediate response: the first 72 hours": guides/disaster-field-guide/en/chapters/ch13-immediate-response-72h.md
+      - "Chapter 14, Stabilization: from 72 hours to 2 weeks": guides/disaster-field-guide/en/chapters/ch14-stabilization.md
+      - "Chapter 15, Leading volunteers in the field": guides/disaster-field-guide/en/chapters/ch15-lead-volunteers.md
+      - "Chapter 16, Communicating in a crisis": guides/disaster-field-guide/en/chapters/ch16-communicate-in-crisis.md
+      - "Chapter 17, Psychological support": guides/disaster-field-guide/en/chapters/ch17-psychological-support.md
+    - "Part IV — Activate the Network":
+      - "Chapter 18, The District: your first ally": guides/disaster-field-guide/en/chapters/ch18-district-first-ally.md
+      - "Chapter 19, The Rotary Foundation: 7 funding mechanisms": guides/disaster-field-guide/en/chapters/ch19-foundation-7-mechanisms.md
+      - "Chapter 20, The RAGs: global expertise at your fingertips": guides/disaster-field-guide/en/chapters/ch20-rags-expertise.md
+      - "Chapter 21, Partners outside Rotary: formalizing what you already know": guides/disaster-field-guide/en/chapters/ch21-partners-outside-rotary.md
+      - "Chapter 22, Coordinating on the ground": guides/disaster-field-guide/en/chapters/ch22-coordinate-on-ground.md
+    - "Part V — After":
+      - "Chapter 23, From response to recovery": guides/disaster-field-guide/en/chapters/ch23-response-to-recovery.md
+      - "Chapter 24, Document and report": guides/disaster-field-guide/en/chapters/ch24-document-report.md
+      - "Chapter 25, Debrief and improve": guides/disaster-field-guide/en/chapters/ch25-debrief-improve.md
+    - "Part VI — Disaster Cards":
+      - "Chapter 26, Disaster cards: 27 types in quick reference": guides/disaster-field-guide/en/chapters/ch26-disaster-cards.md
+      - "Chapter 27, Deep dives: four high-complexity disasters": guides/disaster-field-guide/en/chapters/ch27-deep-dives.md
+    - "Part VII — Annexes":
+      - "Annex A, Operational Forms": guides/disaster-field-guide/en/chapters/annex-a-forms.md
+      - "Annex B, Contact Directory": guides/disaster-field-guide/en/chapters/annex-b-contacts.md
+      - "Annex C, Glossary": guides/disaster-field-guide/en/chapters/annex-c-glossary.md
+      - "Annex D, Online Resources": guides/disaster-field-guide/en/chapters/annex-d-resources.md
+  - Le Guide (FR):
+    - "Préface, Deux clubs, une même tempête": guides/disaster-field-guide/fr/chapters/preface-deux-clubs.md
+    - "Boîte à outils": guides/disaster-field-guide/fr/chapters/toolbox.md
+    - "Avant de commencer — édition en cours d'écriture": guides/disaster-field-guide/fr/chapters/prototype-notice.md
+    - "Ouverture":
+      - "Chapitre 0, Doctrine et standard minimal": guides/disaster-field-guide/fr/chapters/ch00-doctrine-standard-minimal.md
+    - "Partie I — Comprendre":
+      - "Chapitre 1, Pourquoi ce livre": guides/disaster-field-guide/fr/chapters/ch01-pourquoi-ce-livre.md
+      - "Chapitre 2, L'écosystème Rotary pour la réponse aux catastrophes": guides/disaster-field-guide/fr/chapters/ch02-ecosysteme-rotary.md
+      - "Chapitre 3, Connaître ses risques": guides/disaster-field-guide/fr/chapters/ch03-connaitre-ses-risques.md
+      - "Chapitre 4, Principes humanitaires et limites de l'action": guides/disaster-field-guide/fr/chapters/ch04-principes-humanitaires.md
+    - "Partie II — Se préparer":
+      - "Chapitre 5, La structure de réponse du club": guides/disaster-field-guide/fr/chapters/ch05-structure-reponse-club.md
+      - "Chapitre 6, Préparation personnelle du Rotarien": guides/disaster-field-guide/fr/chapters/ch06-preparation-personnelle.md
+      - "Chapitre 7, Inventorier le capital du club": guides/disaster-field-guide/fr/chapters/ch07-capital-du-club.md
+      - "Chapitre 8, Communication d'urgence": guides/disaster-field-guide/fr/chapters/ch08-communication-urgence.md
+      - "Chapitre 9, Activer ses réseaux avant la catastrophe": guides/disaster-field-guide/fr/chapters/ch09-activer-reseaux-avant.md
+      - "Chapitre 10, Former et entraîner": guides/disaster-field-guide/fr/chapters/ch10-former-entrainer.md
+      - "Chapitre 11, Fonds d'urgence du club": guides/disaster-field-guide/fr/chapters/ch11-fonds-urgence.md
+    - "Partie III — Agir avec nos propres moyens":
+      - "Chapitre 12, Les cinq étapes des premières heures": guides/disaster-field-guide/fr/chapters/ch12-cinq-etapes-premieres-heures.md
+      - "Chapitre 13, Réponse immédiate : les 72 premières heures": guides/disaster-field-guide/fr/chapters/ch13-reponse-immediate-72h.md
+      - "Chapitre 14, Stabilisation : de 72 heures à 2 semaines": guides/disaster-field-guide/fr/chapters/ch14-stabilisation.md
+      - "Chapitre 15, Diriger des bénévoles sur le terrain": guides/disaster-field-guide/fr/chapters/ch15-leader-benevoles.md
+      - "Chapitre 16, Communiquer en crise": guides/disaster-field-guide/fr/chapters/ch16-communiquer-en-crise.md
+      - "Chapitre 17, Soutien psychologique": guides/disaster-field-guide/fr/chapters/ch17-soutien-psychologique.md
+    - "Partie IV — Activer le réseau":
+      - "Chapitre 18, Le district : votre premier allié": guides/disaster-field-guide/fr/chapters/ch18-district-premier-allie.md
+      - "Chapitre 19, La Fondation Rotary : 7 mécanismes de financement": guides/disaster-field-guide/fr/chapters/ch19-fondation-7-mecanismes.md
+      - "Chapitre 20, Les RAGs : expertise mondiale à portée de main": guides/disaster-field-guide/fr/chapters/ch20-rags-expertise.md
+      - "Chapitre 21, Partenaires hors Rotary : formaliser ce que vous savez déjà": guides/disaster-field-guide/fr/chapters/ch21-partenaires-hors-rotary.md
+      - "Chapitre 22, Coordonner sur le terrain": guides/disaster-field-guide/fr/chapters/ch22-coordonner-terrain.md
+    - "Partie V — Après : reconstruire et progresser":
+      - "Chapitre 23, De la réponse au relèvement": guides/disaster-field-guide/fr/chapters/ch23-reponse-au-relevement.md
+      - "Chapitre 24, Documenter et rapporter": guides/disaster-field-guide/fr/chapters/ch24-documenter-rapporter.md
+      - "Chapitre 25, Débriefer et améliorer": guides/disaster-field-guide/fr/chapters/ch25-debriefer-ameliorer.md
+    - "Partie VI — Fiches par type de catastrophe":
+      - "Chapitre 26, Fiches catastrophes : 27 types en référence rapide": guides/disaster-field-guide/fr/chapters/ch26-fiches-catastrophes.md
+      - "Chapitre 27, Approfondissements : quatre catastrophes à haute complexité": guides/disaster-field-guide/fr/chapters/ch27-approfondissements.md
+    - "Partie VII — Annexes et outils":
+      - "Annexe A, Formulaires opérationnels": guides/disaster-field-guide/fr/chapters/annexe-a-formulaires.md
+      - "Annexe B, Répertoire de contacts": guides/disaster-field-guide/fr/chapters/annexe-b-contacts.md
+      - "Annexe C, Glossaire": guides/disaster-field-guide/fr/chapters/annexe-c-glossaire.md
+      - "Annexe D, Ressources en ligne": guides/disaster-field-guide/fr/chapters/annexe-d-ressources.md
+  - La Guía (ES):
+    - "Prefacio. Dos clubes, una misma tormenta": guides/disaster-field-guide/es/chapters/preface-two-clubs-es.md
+    - "Caja de herramientas": guides/disaster-field-guide/es/chapters/toolbox.md
+    - "Antes de leer — edición en curso de elaboración": guides/disaster-field-guide/es/chapters/prototype-notice-en-es.md
+    - "Apertura":
+      - "Capítulo 0. Doctrina y estándar mínimo": guides/disaster-field-guide/es/chapters/ch00-doctrine-minimum-standard-es.md
+    - "Parte I — Comprender":
+      - "Capítulo 1. Por qué este libro": guides/disaster-field-guide/es/chapters/ch01-why-this-book-es.md
+      - "Capítulo 2. El ecosistema rotario para la respuesta ante catástrofes": guides/disaster-field-guide/es/chapters/ch02-rotary-ecosystem-es.md
+      - "Capítulo 3, Conozca sus riesgos": guides/disaster-field-guide/es/chapters/ch03-know-your-risks-es.md
+      - "Capítulo 4. Principios humanitarios y límites de la acción": guides/disaster-field-guide/es/chapters/ch04-humanitarian-principles-es.md
+    - "Parte II — Prepararse":
+      - "Capítulo 5, La estructura de respuesta del club": guides/disaster-field-guide/es/chapters/ch05-club-response-structure-es.md
+      - "Capítulo 6, Preparación personal del rotario": guides/disaster-field-guide/es/chapters/ch06-personal-preparation-es.md
+      - "Capítulo 7, Inventariar el capital del club": guides/disaster-field-guide/es/chapters/ch07-club-capital-es.md
+      - "Capítulo 8, Comunicación de emergencia": guides/disaster-field-guide/es/chapters/ch08-emergency-communication-es.md
+      - "Capítulo 9, Active sus redes antes de la catástrofe": guides/disaster-field-guide/es/chapters/ch09-activate-networks-before-es.md
+      - "Capítulo 10, Formarse y entrenarse": guides/disaster-field-guide/es/chapters/ch10-train-practice-es.md
+      - "Capítulo 11, Fondo de emergencia del club": guides/disaster-field-guide/es/chapters/ch11-emergency-fund-es.md
+    - "Parte III — Actuar con nuestros propios medios":
+      - "Capítulo 12, Los cinco pasos de las primeras horas": guides/disaster-field-guide/es/chapters/ch12-five-steps-first-hours-es.md
+      - "Capítulo 13, Respuesta inmediata: las primeras 72 horas": guides/disaster-field-guide/es/chapters/ch13-immediate-response-72h-es.md
+      - "Capítulo 14, Estabilización: de las 72 horas a las 2 semanas": guides/disaster-field-guide/es/chapters/ch14-stabilization-es.md
+      - "Capítulo 15, Dirigir a los voluntarios en el terreno": guides/disaster-field-guide/es/chapters/ch15-lead-volunteers-es.md
+      - "Capítulo 16, Comunicar en una crisis": guides/disaster-field-guide/es/chapters/ch16-communicate-in-crisis-es.md
+      - "Capítulo 17, Apoyo psicológico": guides/disaster-field-guide/es/chapters/ch17-psychological-support-es.md
+    - "Parte IV — Activar la red":
+      - "Capítulo 18, El Distrito: su primer aliado": guides/disaster-field-guide/es/chapters/ch18-district-first-ally-es.md
+      - "Capítulo 19, La Fundación Rotaria: 7 mecanismos de financiación": guides/disaster-field-guide/es/chapters/ch19-foundation-7-mechanisms-es.md
+      - "Capítulo 20, Los RAG: experiencia mundial al alcance de su mano": guides/disaster-field-guide/es/chapters/ch20-rags-expertise-es.md
+      - "Capítulo 21, Socios fuera de Rotary: formalizar lo que usted ya conoce": guides/disaster-field-guide/es/chapters/ch21-partners-outside-rotary-es.md
+      - "Capítulo 22, Coordinar sobre el terreno": guides/disaster-field-guide/es/chapters/ch22-coordinate-on-ground-es.md
+    - "Parte V — Después: reconstruir y progresar":
+      - "Capítulo 23, De la respuesta a la recuperación": guides/disaster-field-guide/es/chapters/ch23-response-to-recovery-es.md
+      - "Capítulo 24, Documentar e informar": guides/disaster-field-guide/es/chapters/ch24-document-report-es.md
+      - "Capítulo 25, Hacer el balance y mejorar": guides/disaster-field-guide/es/chapters/ch25-debrief-improve-es.md
+    - "Parte VI — Fichas por tipo de desastre":
+      - "Capítulo 26, Fichas de catástrofes: 27 tipos en referencia rápida": guides/disaster-field-guide/es/chapters/ch26-disaster-cards-es.md
+      - "Capítulo 27, Análisis en profundidad: cuatro catástrofes de alta complejidad": guides/disaster-field-guide/es/chapters/ch27-deep-dives-es.md
+    - "Parte VII — Anexos y herramientas":
+      - "Anexo A, Formularios operativos": guides/disaster-field-guide/es/chapters/annex-a-forms-es.md
+      - "Anexo B, Directorio de contactos": guides/disaster-field-guide/es/chapters/annex-b-contacts-es.md
+      - "Anexo C, Glosario": guides/disaster-field-guide/es/chapters/annex-c-glossary-es.md
+      - "Anexo D, Recursos en línea": guides/disaster-field-guide/es/chapters/annex-d-resources-es.md
+  - ガイド (JP):
+    - "序文 — 二つのクラブ、 同じ嵐": guides/disaster-field-guide/jp/chapters/preface-jp.md
+    - "ツールボックス": guides/disaster-field-guide/jp/chapters/toolbox.md
+    - "お読みになる前に — プロトタイプ版": guides/disaster-field-guide/jp/chapters/prototype-notice-jp.md
+    - "教義":
+      - "第0章 教義と最低基準": guides/disaster-field-guide/jp/chapters/ch00-doctrine-standard-minimum-jp.md
+    - "第I部 — 理解する":
+      - "第1章 本書を書いた理由": guides/disaster-field-guide/jp/chapters/ch01-why-this-book-jp.md
+      - "第2章 災害対応のためのロータリー生態系": guides/disaster-field-guide/jp/chapters/ch02-rotary-ecosystem-jp.md
+      - "第3章 自地域のリスクを知る": guides/disaster-field-guide/jp/chapters/ch03-know-your-risks-jp.md
+      - "第4章 人道支援原則と行動の限界": guides/disaster-field-guide/jp/chapters/ch04-humanitarian-principles-jp.md
+    - "第II部 — 備える":
+      - "第5章 クラブの対応構造": guides/disaster-field-guide/jp/chapters/ch05-club-response-structure-jp.md
+      - "第6章 ロータリアン個人の備え": guides/disaster-field-guide/jp/chapters/ch06-personal-preparation-jp.md
+      - "第7章 クラブの資本を棚卸しする": guides/disaster-field-guide/jp/chapters/ch07-club-capital-jp.md
+      - "第8章 緊急時コミュニケーション": guides/disaster-field-guide/jp/chapters/ch08-emergency-communication-jp.md
+      - "第9章 災害前にネットワークを起動する": guides/disaster-field-guide/jp/chapters/ch09-activate-networks-before-jp.md
+      - "第10章 訓練と演習": guides/disaster-field-guide/jp/chapters/ch10-train-practice-jp.md
+      - "第11章 クラブ緊急基金": guides/disaster-field-guide/jp/chapters/ch11-emergency-fund-jp.md
+    - "第III部 — 自分たちの手段で行動する":
+      - "第12章 最初の数時間の5ステップ": guides/disaster-field-guide/jp/chapters/ch12-five-steps-first-hours-jp.md
+      - "第13章 即時対応 — 最初の72時間": guides/disaster-field-guide/jp/chapters/ch13-immediate-response-72h-jp.md
+      - "第14章 安定化 — 72時間から2週間まで": guides/disaster-field-guide/jp/chapters/ch14-stabilization-jp.md
+      - "第15章 現場でのボランティア指導": guides/disaster-field-guide/jp/chapters/ch15-lead-volunteers-jp.md
+      - "第16章 危機時のコミュニケーション": guides/disaster-field-guide/jp/chapters/ch16-communicate-in-crisis-jp.md
+      - "第17章 心理的支援": guides/disaster-field-guide/jp/chapters/ch17-psychological-support-jp.md
+    - "第IV部 — ロータリーネットワークを起動する":
+      - "第18章 地区 — あなたの最初の同盟者": guides/disaster-field-guide/jp/chapters/ch18-district-first-ally-jp.md
+      - "第19章 ロータリー財団 — 7つの資金調達メカニズム": guides/disaster-field-guide/jp/chapters/ch19-foundation-7-mechanisms-jp.md
+      - "第20章 各種 RAG — 手の届く世界規模の専門性": guides/disaster-field-guide/jp/chapters/ch20-rags-expertise-jp.md
+      - "第21章 ロータリー外パートナー": guides/disaster-field-guide/jp/chapters/ch21-partners-outside-rotary-jp.md
+      - "第22章 現場で調整する": guides/disaster-field-guide/jp/chapters/ch22-coordinate-on-ground-jp.md
+    - "第V部 — その後 — 再建と前進":
+      - "第23章 対応から復興へ": guides/disaster-field-guide/jp/chapters/ch23-response-to-recovery-jp.md
+      - "第24章 文書化と報告": guides/disaster-field-guide/jp/chapters/ch24-document-report-jp.md
+      - "第25章 振り返りと改善": guides/disaster-field-guide/jp/chapters/ch25-debrief-improve-jp.md
+    - "第VI部 — 災害カード":
+      - "第26章 災害カード — 迅速参照のための20種類": guides/disaster-field-guide/jp/chapters/ch26-disaster-cards-jp.md
+      - "第27章 詳細分析 — 高複雑性の4つの災害": guides/disaster-field-guide/jp/chapters/ch27-deep-dives-jp.md
+    - "第VII部 — 付録とツール":
+      - "付録A 運用書式": guides/disaster-field-guide/jp/chapters/annex-a-forms-jp.md
+      - "付録B 連絡先名簿": guides/disaster-field-guide/jp/chapters/annex-b-contacts-jp.md
+      - "付録C 用語集": guides/disaster-field-guide/jp/chapters/annex-c-glossary-jp.md
+      - "付録D オンラインリソース": guides/disaster-field-guide/jp/chapters/annex-d-resources-jp.md
+  - Leitfaden (DE):
+    - "Vorwort: Zwei Clubs, ein und derselbe Sturm": guides/disaster-field-guide/de/chapters/preface-two-clubs-de.md
+    - "Werkzeugkasten": guides/disaster-field-guide/de/chapters/toolbox.md
+    - "Bevor Sie lesen — Ausgabe in Bearbeitung": guides/disaster-field-guide/de/chapters/prototype-notice-en-de.md
+    - "Eröffnung":
+      - "Kapitel 0, Doktrin und Mindeststandard": guides/disaster-field-guide/de/chapters/ch00-doctrine-minimum-standard-de.md
+    - "Teil I — Verstehen":
+      - "Kapitel 1, Warum dieses Buch": guides/disaster-field-guide/de/chapters/ch01-why-this-book-de.md
+      - "Kapitel 2, Das Rotary-Ökosystem für die Katastrophenhilfe": guides/disaster-field-guide/de/chapters/ch02-rotary-ecosystem-de.md
+      - "Kapitel 3, Kennen Sie Ihre Risiken": guides/disaster-field-guide/de/chapters/ch03-know-your-risks-de.md
+      - "Kapitel 4, Humanitäre Grundsätze und Grenzen des Handelns": guides/disaster-field-guide/de/chapters/ch04-humanitarian-principles-de.md
+    - "Teil II — Vorbereiten":
+      - "Kapitel 5, Die Reaktionsstruktur des Clubs": guides/disaster-field-guide/de/chapters/ch05-club-response-structure-de.md
+      - "Kapitel 6, Persönliche Vorbereitung des Rotariers": guides/disaster-field-guide/de/chapters/ch06-personal-preparation-de.md
+      - "Kapitel 7, Bestandsaufnahme der Clubmittel": guides/disaster-field-guide/de/chapters/ch07-club-capital-de.md
+      - "Kapitel 8, Notfallkommunikation": guides/disaster-field-guide/de/chapters/ch08-emergency-communication-de.md
+      - "Kapitel 9, Aktivieren Sie Ihre Netzwerke vor der Katastrophe": guides/disaster-field-guide/de/chapters/ch09-activate-networks-before-de.md
+      - "Kapitel 10, Schulen und üben": guides/disaster-field-guide/de/chapters/ch10-train-practice-de.md
+      - "Kapitel 11, Notfallfonds des Clubs": guides/disaster-field-guide/de/chapters/ch11-emergency-fund-de.md
+    - "Teil III — Mit eigenen Mitteln handeln":
+      - "Kapitel 12, Die fünf Schritte der ersten Stunden": guides/disaster-field-guide/de/chapters/ch12-five-steps-first-hours-de.md
+      - "Kapitel 13, Sofortreaktion: die ersten 72 Stunden": guides/disaster-field-guide/de/chapters/ch13-immediate-response-72h-de.md
+      - "Kapitel 14, Stabilisierung: von 72 Stunden bis 2 Wochen": guides/disaster-field-guide/de/chapters/ch14-stabilization-de.md
+      - "Kapitel 15, Freiwillige im Feld führen": guides/disaster-field-guide/de/chapters/ch15-lead-volunteers-de.md
+      - "Kapitel 16, In einer Krise kommunizieren": guides/disaster-field-guide/de/chapters/ch16-communicate-in-crisis-de.md
+      - "Kapitel 17, Psychologische Unterstützung": guides/disaster-field-guide/de/chapters/ch17-psychological-support-de.md
+    - "Teil IV — Das Netzwerk aktivieren":
+      - "Kapitel 18, Der Distrikt: Ihr erster Verbündeter": guides/disaster-field-guide/de/chapters/ch18-district-first-ally-de.md
+      - "Kapitel 19, Die Rotary Foundation: 7 Finanzierungsmechanismen": guides/disaster-field-guide/de/chapters/ch19-foundation-7-mechanisms-de.md
+      - "Kapitel 20, Die RAGs: globale Expertise in greifbarer Nähe": guides/disaster-field-guide/de/chapters/ch20-rags-expertise-de.md
+      - "Kapitel 21, Partner außerhalb von Rotary: formalisieren, was Sie bereits kennen": guides/disaster-field-guide/de/chapters/ch21-partners-outside-rotary-de.md
+      - "Kapitel 22, Koordination vor Ort": guides/disaster-field-guide/de/chapters/ch22-coordinate-on-ground-de.md
+    - "Teil V — Danach: Wiederaufbauen und vorankommen":
+      - "Kapitel 23, Von der Reaktion zum Wiederaufbau": guides/disaster-field-guide/de/chapters/ch23-response-to-recovery-de.md
+      - "Kapitel 24, Dokumentieren und Berichten": guides/disaster-field-guide/de/chapters/ch24-document-report-de.md
+      - "Kapitel 25, Nachbesprechung und Verbesserung": guides/disaster-field-guide/de/chapters/ch25-debrief-improve-de.md
+    - "Teil VI — Katastrophenkarten":
+      - "Kapitel 26: Katastrophenkarten — 20 Typen im Schnellzugriff": guides/disaster-field-guide/de/chapters/ch26-disaster-cards-de.md
+      - "Kapitel 27, Tiefgänge: vier Katastrophen hoher Komplexität": guides/disaster-field-guide/de/chapters/ch27-deep-dives-de.md
+    - "Teil VII — Anhänge und Werkzeuge":
+      - "Anhang A, Einsatzformulare": guides/disaster-field-guide/de/chapters/annex-a-forms-de.md
+      - "Anhang B, Kontaktverzeichnis": guides/disaster-field-guide/de/chapters/annex-b-contacts-de.md
+      - "Anhang C, Glossar": guides/disaster-field-guide/de/chapters/annex-c-glossary-de.md
+      - "Anhang D, Online-Ressourcen": guides/disaster-field-guide/de/chapters/annex-d-resources-de.md
+  - Guida (IT):
+    - "Prefazione, Due club, una stessa tempesta": guides/disaster-field-guide/it/chapters/preface-two-clubs-it.md
+    - "Cassetta degli attrezzi": guides/disaster-field-guide/it/chapters/toolbox.md
+    - "Prima di leggere — edizione in lavorazione": guides/disaster-field-guide/it/chapters/prototype-notice-en-it.md
+    - "Apertura":
+      - "Capitolo 0, Dottrina e standard minimo": guides/disaster-field-guide/it/chapters/ch00-doctrine-minimum-standard-it.md
+    - "Parte I — Comprendere":
+      - "Capitolo 1, Perché questo libro": guides/disaster-field-guide/it/chapters/ch01-why-this-book-it.md
+      - "Capitolo 2, L'ecosistema Rotary per la risposta alle catastrofi": guides/disaster-field-guide/it/chapters/ch02-rotary-ecosystem-it.md
+      - "Capitolo 3, Conoscere i propri rischi": guides/disaster-field-guide/it/chapters/ch03-know-your-risks-it.md
+      - "Capitolo 4, Principi umanitari e limiti dell'azione": guides/disaster-field-guide/it/chapters/ch04-humanitarian-principles-it.md
+    - "Parte II — Prepararsi":
+      - "Capitolo 5, La struttura di risposta del club": guides/disaster-field-guide/it/chapters/ch05-club-response-structure-it.md
+      - "Capitolo 6, Preparazione personale del rotariano": guides/disaster-field-guide/it/chapters/ch06-personal-preparation-it.md
+      - "Capitolo 7, Inventariare il capitale del club": guides/disaster-field-guide/it/chapters/ch07-club-capital-it.md
+      - "Capitolo 8, Comunicazione d'emergenza": guides/disaster-field-guide/it/chapters/ch08-emergency-communication-it.md
+      - "Capitolo 9, Attivate le vostre reti prima della catastrofe": guides/disaster-field-guide/it/chapters/ch09-activate-networks-before-it.md
+      - "Capitolo 10, Formare ed esercitarsi": guides/disaster-field-guide/it/chapters/ch10-train-practice-it.md
+      - "Capitolo 11, Fondo d'emergenza del club": guides/disaster-field-guide/it/chapters/ch11-emergency-fund-it.md
+    - "Parte III — Agire con i propri mezzi":
+      - "Capitolo 12, Le cinque fasi delle prime ore": guides/disaster-field-guide/it/chapters/ch12-five-steps-first-hours-it.md
+      - "Capitolo 13, Risposta immediata: le prime 72 ore": guides/disaster-field-guide/it/chapters/ch13-immediate-response-72h-it.md
+      - "Capitolo 14, Stabilizzazione: da 72 ore a 2 settimane": guides/disaster-field-guide/it/chapters/ch14-stabilization-it.md
+      - "Capitolo 15, Guidare i volontari sul campo": guides/disaster-field-guide/it/chapters/ch15-lead-volunteers-it.md
+      - "Capitolo 16, Comunicare nella crisi": guides/disaster-field-guide/it/chapters/ch16-communicate-in-crisis-it.md
+      - "Capitolo 17, Sostegno psicologico": guides/disaster-field-guide/it/chapters/ch17-psychological-support-it.md
+    - "Parte IV — Attivare la rete":
+      - "Capitolo 18, Il distretto: il vostro primo alleato": guides/disaster-field-guide/it/chapters/ch18-district-first-ally-it.md
+      - "Capitolo 19, La Fondazione Rotary: 7 meccanismi di finanziamento": guides/disaster-field-guide/it/chapters/ch19-foundation-7-mechanisms-it.md
+      - "Capitolo 20, I RAG: competenza mondiale a portata di mano": guides/disaster-field-guide/it/chapters/ch20-rags-expertise-it.md
+      - "Capitolo 21, Partner esterni al Rotary: formalizzare ciò che già sapete": guides/disaster-field-guide/it/chapters/ch21-partners-outside-rotary-it.md
+      - "Capitolo 22, Coordinarsi sul campo": guides/disaster-field-guide/it/chapters/ch22-coordinate-on-ground-it.md
+    - "Parte V — Dopo: ricostruire e progredire":
+      - "Capitolo 23, Dalla risposta alla ripresa": guides/disaster-field-guide/it/chapters/ch23-response-to-recovery-it.md
+      - "Capitolo 24, Documentare e rendicontare": guides/disaster-field-guide/it/chapters/ch24-document-report-it.md
+      - "Capitolo 25, Fare il debriefing e migliorare": guides/disaster-field-guide/it/chapters/ch25-debrief-improve-it.md
+    - "Parte VI — Schede per tipo di catastrofe":
+      - "Capitolo 26, Schede catastrofe: 20 tipi in riferimento rapido": guides/disaster-field-guide/it/chapters/ch26-disaster-cards-it.md
+      - "Capitolo 27, Approfondimenti: quattro catastrofi ad alta complessità": guides/disaster-field-guide/it/chapters/ch27-deep-dives-it.md
+    - "Parte VII — Appendici e strumenti":
+      - "Appendice A, Moduli operativi": guides/disaster-field-guide/it/chapters/annex-a-forms-it.md
+      - "Appendice B, Rubrica dei contatti": guides/disaster-field-guide/it/chapters/annex-b-contacts-it.md
+      - "Appendice C, Glossario": guides/disaster-field-guide/it/chapters/annex-c-glossary-it.md
+      - "Appendice D, Risorse online": guides/disaster-field-guide/it/chapters/annex-d-resources-it.md
+  - Guia (PT):
+    - "Prefácio, Dois clubes, uma mesma tempestade": guides/disaster-field-guide/pt/chapters/preface-two-clubs-pt.md
+    - "Caixa de ferramentas": guides/disaster-field-guide/pt/chapters/toolbox.md
+    - "Antes de ler — edição em elaboração": guides/disaster-field-guide/pt/chapters/prototype-notice-en-pt.md
+    - "Abertura":
+      - "Capítulo 0, Doutrina e padrão mínimo": guides/disaster-field-guide/pt/chapters/ch00-doctrine-minimum-standard-pt.md
+    - "Parte I — Compreender":
+      - "Capítulo 1, Por que este livro": guides/disaster-field-guide/pt/chapters/ch01-why-this-book-pt.md
+      - "Capítulo 2, O ecossistema Rotary para a resposta a desastres": guides/disaster-field-guide/pt/chapters/ch02-rotary-ecosystem-pt.md
+      - "Capítulo 3, Conheça seus riscos": guides/disaster-field-guide/pt/chapters/ch03-know-your-risks-pt.md
+      - "Capítulo 4, Princípios humanitários e limites de ação": guides/disaster-field-guide/pt/chapters/ch04-humanitarian-principles-pt.md
+    - "Parte II — Preparar-se":
+      - "Capítulo 5, A estrutura de resposta do clube": guides/disaster-field-guide/pt/chapters/ch05-club-response-structure-pt.md
+      - "Capítulo 6, Preparação pessoal do rotariano": guides/disaster-field-guide/pt/chapters/ch06-personal-preparation-pt.md
+      - "Capítulo 7, Inventariar o capital do clube": guides/disaster-field-guide/pt/chapters/ch07-club-capital-pt.md
+      - "Capítulo 8, Comunicação de emergência": guides/disaster-field-guide/pt/chapters/ch08-emergency-communication-pt.md
+      - "Capítulo 9, Ative suas redes antes do desastre": guides/disaster-field-guide/pt/chapters/ch09-activate-networks-before-pt.md
+      - "Capítulo 10, Treinar e praticar": guides/disaster-field-guide/pt/chapters/ch10-train-practice-pt.md
+      - "Capítulo 11, Fundo de Emergência do Clube": guides/disaster-field-guide/pt/chapters/ch11-emergency-fund-pt.md
+    - "Parte III — Agir com nossos próprios meios":
+      - "Capítulo 12, As Cinco Etapas das Primeiras Horas": guides/disaster-field-guide/pt/chapters/ch12-five-steps-first-hours-pt.md
+      - "Capítulo 13, Resposta imediata: as primeiras 72 horas": guides/disaster-field-guide/pt/chapters/ch13-immediate-response-72h-pt.md
+      - "Capítulo 14, Estabilização: de 72 horas a 2 semanas": guides/disaster-field-guide/pt/chapters/ch14-stabilization-pt.md
+      - "Capítulo 15, Liderar voluntários no terreno": guides/disaster-field-guide/pt/chapters/ch15-lead-volunteers-pt.md
+      - "Capítulo 16, Comunicar em uma crise": guides/disaster-field-guide/pt/chapters/ch16-communicate-in-crisis-pt.md
+      - "Capítulo 17, Apoio psicológico": guides/disaster-field-guide/pt/chapters/ch17-psychological-support-pt.md
+    - "Parte IV — Ativar a rede":
+      - "Capítulo 18, O Distrito: seu primeiro aliado": guides/disaster-field-guide/pt/chapters/ch18-district-first-ally-pt.md
+      - "Capítulo 19, A Fundação Rotária: 7 mecanismos de financiamento": guides/disaster-field-guide/pt/chapters/ch19-foundation-7-mechanisms-pt.md
+      - "Capítulo 20, Os RAGs: expertise global ao seu alcance": guides/disaster-field-guide/pt/chapters/ch20-rags-expertise-pt.md
+      - "Capítulo 21, Parceiros fora do Rotary: formalizar o que você já conhece": guides/disaster-field-guide/pt/chapters/ch21-partners-outside-rotary-pt.md
+      - "Capítulo 22, Coordenar no terreno": guides/disaster-field-guide/pt/chapters/ch22-coordinate-on-ground-pt.md
+    - "Parte V — Depois: reconstruir e progredir":
+      - "Capítulo 23, Da resposta à recuperação": guides/disaster-field-guide/pt/chapters/ch23-response-to-recovery-pt.md
+      - "Capítulo 24, Documentar e prestar contas": guides/disaster-field-guide/pt/chapters/ch24-document-report-pt.md
+      - "Capítulo 25, Fazer o balanço e melhorar": guides/disaster-field-guide/pt/chapters/ch25-debrief-improve-pt.md
+    - "Parte VI — Fichas por tipo de desastre":
+      - "Capítulo 26, Fichas de desastres: 27 tipos em consulta rápida": guides/disaster-field-guide/pt/chapters/ch26-disaster-cards-pt.md
+      - "Capítulo 27, Análises aprofundadas: quatro desastres de alta complexidade": guides/disaster-field-guide/pt/chapters/ch27-deep-dives-pt.md
+    - "Parte VII — Anexos e ferramentas":
+      - "Anexo A, Formulários Operacionais": guides/disaster-field-guide/pt/chapters/annex-a-forms-pt.md
+      - "Anexo B, Diretório de contatos": guides/disaster-field-guide/pt/chapters/annex-b-contacts-pt.md
+      - "Anexo C, Glossário": guides/disaster-field-guide/pt/chapters/annex-c-glossary-pt.md
+      - "Anexo D, Recursos on-line": guides/disaster-field-guide/pt/chapters/annex-d-resources-pt.md
+  - 指南 (ZH):
+    - "序言 两个社，同一场风暴": guides/disaster-field-guide/zh/chapters/preface-two-clubs-zh.md
+    - "工具箱": guides/disaster-field-guide/zh/chapters/toolbox.md
+    - "阅读之前 — 编写中版本": guides/disaster-field-guide/zh/chapters/prototype-notice-en-zh.md
+    - "开篇":
+      - "第0章　准则与最低标准": guides/disaster-field-guide/zh/chapters/ch00-doctrine-minimum-standard-zh.md
+    - "第I部分 — 理解":
+      - "第一章：为什么写这本书": guides/disaster-field-guide/zh/chapters/ch01-why-this-book-zh.md
+      - "第2章　用于救灾响应的扶轮生态系统": guides/disaster-field-guide/zh/chapters/ch02-rotary-ecosystem-zh.md
+      - "第三章 了解你的风险": guides/disaster-field-guide/zh/chapters/ch03-know-your-risks-zh.md
+      - "第4章 人道主义原则与行动的界限": guides/disaster-field-guide/zh/chapters/ch04-humanitarian-principles-zh.md
+    - "第II部分 — 准备":
+      - "第5章 扶轮社的响应结构": guides/disaster-field-guide/zh/chapters/ch05-club-response-structure-zh.md
+      - "第6章　扶轮社员的个人准备": guides/disaster-field-guide/zh/chapters/ch06-personal-preparation-zh.md
+      - "第七章 盘点扶轮社的资本": guides/disaster-field-guide/zh/chapters/ch07-club-capital-zh.md
+      - "第8章　应急通信": guides/disaster-field-guide/zh/chapters/ch08-emergency-communication-zh.md
+      - "第9章 在灾害之前激活你的网络": guides/disaster-field-guide/zh/chapters/ch09-activate-networks-before-zh.md
+      - "第10章　训练与演练": guides/disaster-field-guide/zh/chapters/ch10-train-practice-zh.md
+      - "第十一章 扶轮社应急基金": guides/disaster-field-guide/zh/chapters/ch11-emergency-fund-zh.md
+    - "第III部分 — 以自身手段行动":
+      - "第十二章 最初几小时的五个步骤": guides/disaster-field-guide/zh/chapters/ch12-five-steps-first-hours-zh.md
+      - "第13章 即时响应：最初的72小时": guides/disaster-field-guide/zh/chapters/ch13-immediate-response-72h-zh.md
+      - "第十四章 稳定：从72小时到2周": guides/disaster-field-guide/zh/chapters/ch14-stabilization-zh.md
+      - "第15章 现场志愿者的领导": guides/disaster-field-guide/zh/chapters/ch15-lead-volunteers-zh.md
+      - "第16章　在危机中沟通": guides/disaster-field-guide/zh/chapters/ch16-communicate-in-crisis-zh.md
+      - "第17章 心理支持": guides/disaster-field-guide/zh/chapters/ch17-psychological-support-zh.md
+    - "第IV部分 — 激活扶轮网络":
+      - "第18章 地区：你的第一盟友": guides/disaster-field-guide/zh/chapters/ch18-district-first-ally-zh.md
+      - "第19章 扶轮基金会：7种资金机制": guides/disaster-field-guide/zh/chapters/ch19-foundation-7-mechanisms-zh.md
+      - "第20章 RAG：触手可及的全球专长": guides/disaster-field-guide/zh/chapters/ch20-rags-expertise-zh.md
+      - "第21章 扶轮之外的合作伙伴：把你已经知道的关系正式化": guides/disaster-field-guide/zh/chapters/ch21-partners-outside-rotary-zh.md
+      - "第22章 现场协调": guides/disaster-field-guide/zh/chapters/ch22-coordinate-on-ground-zh.md
+    - "第V部分 — 灾后：重建与前进":
+      - "第23章 从响应到恢复": guides/disaster-field-guide/zh/chapters/ch23-response-to-recovery-zh.md
+      - "第24章 记录与报告": guides/disaster-field-guide/zh/chapters/ch24-document-report-zh.md
+      - "第25章　复盘与改进": guides/disaster-field-guide/zh/chapters/ch25-debrief-improve-zh.md
+    - "第VI部分 — 灾害卡片":
+      - "第二十六章：灾害卡片——20 种类型速查": guides/disaster-field-guide/zh/chapters/ch26-disaster-cards-zh.md
+      - "第 27 章，深度剖析：四种高复杂度灾害": guides/disaster-field-guide/zh/chapters/ch27-deep-dives-zh.md
+    - "第VII部分 — 附录与工具":
+      - "附录 A，操作表格": guides/disaster-field-guide/zh/chapters/annex-a-forms-zh.md
+      - "附录B 联系人目录": guides/disaster-field-guide/zh/chapters/annex-b-contacts-zh.md
+      - "附录C 术语表": guides/disaster-field-guide/zh/chapters/annex-c-glossary-zh.md
+      - "附录D 在线资源": guides/disaster-field-guide/zh/chapters/annex-d-resources-zh.md
+  - गाइड (HI):
+    - "प्रस्तावना, दो क्लब, एक ही तूफ़ान": guides/disaster-field-guide/hi/chapters/preface-two-clubs-hi.md
+    - "टूलबॉक्स": guides/disaster-field-guide/hi/chapters/toolbox.md
+    - "पढ़ने से पहले — निर्माणाधीन संस्करण": guides/disaster-field-guide/hi/chapters/prototype-notice-en-hi.md
+    - "प्रारंभ":
+      - "अध्याय 0, सिद्धांत और न्यूनतम मानक": guides/disaster-field-guide/hi/chapters/ch00-doctrine-minimum-standard-hi.md
+    - "भाग I — समझना":
+      - "अध्याय 1, यह पुस्तक क्यों": guides/disaster-field-guide/hi/chapters/ch01-why-this-book-hi.md
+      - "अध्याय 2, आपदा प्रतिक्रिया के लिए रोटरी पारितंत्र": guides/disaster-field-guide/hi/chapters/ch02-rotary-ecosystem-hi.md
+      - "अध्याय 3, अपने जोखिमों को जानें": guides/disaster-field-guide/hi/chapters/ch03-know-your-risks-hi.md
+      - "अध्याय 4, मानवीय सिद्धांत और कार्रवाई की सीमाएँ": guides/disaster-field-guide/hi/chapters/ch04-humanitarian-principles-hi.md
+    - "भाग II — तैयारी":
+      - "अध्याय 5, क्लब प्रतिक्रिया संरचना": guides/disaster-field-guide/hi/chapters/ch05-club-response-structure-hi.md
+      - "अध्याय 6, रोटेरियन की व्यक्तिगत तैयारी": guides/disaster-field-guide/hi/chapters/ch06-personal-preparation-hi.md
+      - "अध्याय 7, क्लब की पूँजी की सूची बनाना": guides/disaster-field-guide/hi/chapters/ch07-club-capital-hi.md
+      - "अध्याय 8, आपातकालीन संचार": guides/disaster-field-guide/hi/chapters/ch08-emergency-communication-hi.md
+      - "अध्याय 9, आपदा से पहले अपने नेटवर्क सक्रिय करें": guides/disaster-field-guide/hi/chapters/ch09-activate-networks-before-hi.md
+      - "अध्याय 10, प्रशिक्षण और अभ्यास": guides/disaster-field-guide/hi/chapters/ch10-train-practice-hi.md
+      - "अध्याय 11, क्लब आपातकालीन निधि": guides/disaster-field-guide/hi/chapters/ch11-emergency-fund-hi.md
+    - "भाग III — अपने साधनों से कार्य करना":
+      - "अध्याय 12, पहले घंटों के पाँच चरण": guides/disaster-field-guide/hi/chapters/ch12-five-steps-first-hours-hi.md
+      - "अध्याय 13, तत्काल प्रतिक्रिया: पहले 72 घंटे": guides/disaster-field-guide/hi/chapters/ch13-immediate-response-72h-hi.md
+      - "अध्याय 14, स्थिरीकरण: 72 घंटे से 2 सप्ताह तक": guides/disaster-field-guide/hi/chapters/ch14-stabilization-hi.md
+      - "अध्याय 15, ज़मीन पर स्वयंसेवकों का नेतृत्व": guides/disaster-field-guide/hi/chapters/ch15-lead-volunteers-hi.md
+      - "अध्याय 16, संकट में संचार": guides/disaster-field-guide/hi/chapters/ch16-communicate-in-crisis-hi.md
+      - "अध्याय 17, मनोवैज्ञानिक समर्थन": guides/disaster-field-guide/hi/chapters/ch17-psychological-support-hi.md
+    - "भाग IV — रोटरी नेटवर्क को सक्रिय करना":
+      - "अध्याय 18, जिला: आपका पहला सहयोगी": guides/disaster-field-guide/hi/chapters/ch18-district-first-ally-hi.md
+      - "अध्याय 19, द रोटरी फ़ाउंडेशन: 7 वित्तपोषण तंत्र": guides/disaster-field-guide/hi/chapters/ch19-foundation-7-mechanisms-hi.md
+      - "अध्याय 20, RAGs: वैश्विक विशेषज्ञता आपकी उँगलियों पर": guides/disaster-field-guide/hi/chapters/ch20-rags-expertise-hi.md
+      - "अध्याय 21, रोटरी के बाहर के भागीदार: जो आप पहले से जानते हैं उसे औपचारिक रूप देना": guides/disaster-field-guide/hi/chapters/ch21-partners-outside-rotary-hi.md
+      - "अध्याय 22, ज़मीन पर समन्वय": guides/disaster-field-guide/hi/chapters/ch22-coordinate-on-ground-hi.md
+    - "भाग V — उसके बाद : पुनर्निर्माण और आगे बढ़ना":
+      - "अध्याय 23, प्रतिक्रिया से पुनर्प्राप्ति की ओर": guides/disaster-field-guide/hi/chapters/ch23-response-to-recovery-hi.md
+      - "अध्याय 24, प्रलेखन और रिपोर्टिंग": guides/disaster-field-guide/hi/chapters/ch24-document-report-hi.md
+      - "अध्याय 25, समीक्षा करें और सुधारें": guides/disaster-field-guide/hi/chapters/ch25-debrief-improve-hi.md
+    - "भाग VI — आपदा कार्ड":
+      - "अध्याय 26, आपदा कार्ड: त्वरित संदर्भ में 20 प्रकार": guides/disaster-field-guide/hi/chapters/ch26-disaster-cards-hi.md
+      - "अध्याय 27, गहन विश्लेषण: चार अति-जटिल आपदाएँ": guides/disaster-field-guide/hi/chapters/ch27-deep-dives-hi.md
+    - "भाग VII — परिशिष्ट और उपकरण":
+      - "परिशिष्ट A, परिचालन फ़ॉर्म": guides/disaster-field-guide/hi/chapters/annex-a-forms-hi.md
+      - "परिशिष्ट B, संपर्क निर्देशिका": guides/disaster-field-guide/hi/chapters/annex-b-contacts-hi.md
+      - "परिशिष्ट C, शब्दावली": guides/disaster-field-guide/hi/chapters/annex-c-glossary-hi.md
+      - "परिशिष्ट D, ऑनलाइन संसाधन": guides/disaster-field-guide/hi/chapters/annex-d-resources-hi.md
+  - الدليل (AR):
+    - "تمهيد: ناديان، وعاصفة واحدة": guides/disaster-field-guide/ar/chapters/preface-two-clubs-ar.md
+    - "صندوق الأدوات": guides/disaster-field-guide/ar/chapters/toolbox.md
+    - "قبل أن تقرأ — نسخة قيد الإنجاز": guides/disaster-field-guide/ar/chapters/prototype-notice-en-ar.md
+    - "الافتتاح":
+      - "الفصل 0: المذهب والمعيار الأدنى": guides/disaster-field-guide/ar/chapters/ch00-doctrine-minimum-standard-ar.md
+    - "الجزء الأول — الفهم":
+      - "الفصل 1: لماذا هذا الكتاب": guides/disaster-field-guide/ar/chapters/ch01-why-this-book-ar.md
+      - "الفصل 2: منظومة الروتاري للاستجابة للكوارث": guides/disaster-field-guide/ar/chapters/ch02-rotary-ecosystem-ar.md
+      - "الفصل 3، اعرف مخاطرك": guides/disaster-field-guide/ar/chapters/ch03-know-your-risks-ar.md
+      - "الفصل 4، المبادئ الإنسانية وحدود العمل": guides/disaster-field-guide/ar/chapters/ch04-humanitarian-principles-ar.md
+    - "الجزء الثاني — الاستعداد":
+      - "الفصل 5، هيكل استجابة النادي": guides/disaster-field-guide/ar/chapters/ch05-club-response-structure-ar.md
+      - "الفصل 6، الإعداد الشخصي للروتاري": guides/disaster-field-guide/ar/chapters/ch06-personal-preparation-ar.md
+      - "الفصل 7، جرد رأسمال النادي": guides/disaster-field-guide/ar/chapters/ch07-club-capital-ar.md
+      - "الفصل 8، الاتصال في حالات الطوارئ": guides/disaster-field-guide/ar/chapters/ch08-emergency-communication-ar.md
+      - "الفصل 9، فعّل شبكاتك قبل الكارثة": guides/disaster-field-guide/ar/chapters/ch09-activate-networks-before-ar.md
+      - "الفصل 10، درّب ومارِس": guides/disaster-field-guide/ar/chapters/ch10-train-practice-ar.md
+      - "الفصل 11، صندوق الطوارئ للنادي": guides/disaster-field-guide/ar/chapters/ch11-emergency-fund-ar.md
+    - "الجزء الثالث — التحرك بوسائلنا الخاصة":
+      - "الفصل 12، الخطوات الخمس للساعات الأولى": guides/disaster-field-guide/ar/chapters/ch12-five-steps-first-hours-ar.md
+      - "الفصل 13، الاستجابة الفورية: الساعات الاثنتان والسبعون الأولى": guides/disaster-field-guide/ar/chapters/ch13-immediate-response-72h-ar.md
+      - "الفصل 14، التثبيت: من 72 ساعة إلى أسبوعين": guides/disaster-field-guide/ar/chapters/ch14-stabilization-ar.md
+      - "الفصل 15، قيادة المتطوّعين في الميدان": guides/disaster-field-guide/ar/chapters/ch15-lead-volunteers-ar.md
+      - "الفصل 16، الاتصال في أثناء الأزمة": guides/disaster-field-guide/ar/chapters/ch16-communicate-in-crisis-ar.md
+      - "الفصل 17، الدعم النفسي": guides/disaster-field-guide/ar/chapters/ch17-psychological-support-ar.md
+    - "الجزء الرابع — تفعيل الشبكة":
+      - "الفصل 18، المقاطعة: حليفك الأول": guides/disaster-field-guide/ar/chapters/ch18-district-first-ally-ar.md
+      - "الفصل 19، مؤسسة الروتاري: 7 آليات تمويل": guides/disaster-field-guide/ar/chapters/ch19-foundation-7-mechanisms-ar.md
+      - "الفصل 20، مجموعات العمل RAGs: خبرة عالمية في متناول يدك": guides/disaster-field-guide/ar/chapters/ch20-rags-expertise-ar.md
+      - "الفصل 21، شركاء من خارج الروتاري: إضفاء الطابع الرسمي على ما تعرفه أصلًا": guides/disaster-field-guide/ar/chapters/ch21-partners-outside-rotary-ar.md
+      - "الفصل 22، التنسيق في الميدان": guides/disaster-field-guide/ar/chapters/ch22-coordinate-on-ground-ar.md
+    - "الجزء الخامس — بعد ذلك : إعادة البناء والتقدم":
+      - "الفصل 23، من الاستجابة إلى التعافي": guides/disaster-field-guide/ar/chapters/ch23-response-to-recovery-ar.md
+      - "الفصل 24، التوثيق وإعداد التقارير": guides/disaster-field-guide/ar/chapters/ch24-document-report-ar.md
+      - "الفصل 25، الاستخلاص والتحسين": guides/disaster-field-guide/ar/chapters/ch25-debrief-improve-ar.md
+    - "الجزء السادس — بطاقات الكوارث":
+      - "الفصل 26، بطاقات الكوارث: 20 نوعًا للرجوع السريع": guides/disaster-field-guide/ar/chapters/ch26-disaster-cards-ar.md
+      - "الفصل 27، تعمّقات: أربع كوارث بالغة التعقيد": guides/disaster-field-guide/ar/chapters/ch27-deep-dives-ar.md
+    - "الجزء السابع — الملاحق والأدوات":
+      - "الملحق أ، نماذج تشغيلية": guides/disaster-field-guide/ar/chapters/annex-a-forms-ar.md
+      - "الملحق ب، دليل جهات الاتصال": guides/disaster-field-guide/ar/chapters/annex-b-contacts-ar.md
+      - "الملحق ج، مسرد المصطلحات": guides/disaster-field-guide/ar/chapters/annex-c-glossary-ar.md
+      - "الملحق د، موارد على الإنترنت": guides/disaster-field-guide/ar/chapters/annex-d-resources-ar.md
+  - গাইড (BN):
+    - "পড়ার আগে — কাজ চলমান সংস্করণ": guides/disaster-field-guide/bn/chapters/prototype-notice-en-bn.md
+    - "ভূমিকা, দুটি ক্লাব, একই ঝড়": guides/disaster-field-guide/bn/chapters/preface-two-clubs-bn.md
+    - "সূচনা":
+      - "অধ্যায় ০, মতবাদ ও ন্যূনতম মান": guides/disaster-field-guide/bn/chapters/ch00-doctrine-minimum-standard-bn.md
+    - "I — বোঝা":
+      - "অধ্যায় ১, কেন এই বই": guides/disaster-field-guide/bn/chapters/ch01-why-this-book-bn.md
+      - "অধ্যায় ২, দুর্যোগ প্রতিক্রিয়ার জন্য Rotary বাস্তুতন্ত্র": guides/disaster-field-guide/bn/chapters/ch02-rotary-ecosystem-bn.md
+      - "অধ্যায় ৩, আপনার ঝুঁকি জানুন": guides/disaster-field-guide/bn/chapters/ch03-know-your-risks-bn.md
+      - "অধ্যায় 4, মানবিক নীতিমালা ও কর্মের সীমা": guides/disaster-field-guide/bn/chapters/ch04-humanitarian-principles-bn.md
+    - "II — প্রস্তুতি":
+      - "অধ্যায় 5, ক্লাবের সাড়াদান কাঠামো": guides/disaster-field-guide/bn/chapters/ch05-club-response-structure-bn.md
+      - "অধ্যায় 6, Rotarian-এর ব্যক্তিগত প্রস্তুতি": guides/disaster-field-guide/bn/chapters/ch06-personal-preparation-bn.md
+      - "অধ্যায় 7, ক্লাবের মূলধন ইনভেন্টরি করা": guides/disaster-field-guide/bn/chapters/ch07-club-capital-bn.md
+      - "অধ্যায় 8, জরুরি যোগাযোগ": guides/disaster-field-guide/bn/chapters/ch08-emergency-communication-bn.md
+      - "অধ্যায় 9, দুর্যোগের আগে আপনার নেটওয়ার্ক সক্রিয় করুন": guides/disaster-field-guide/bn/chapters/ch09-activate-networks-before-bn.md
+      - "অধ্যায় 10, প্রশিক্ষণ ও অনুশীলন": guides/disaster-field-guide/bn/chapters/ch10-train-practice-bn.md
+      - "অধ্যায় 11, ক্লাব জরুরি তহবিল": guides/disaster-field-guide/bn/chapters/ch11-emergency-fund-bn.md
+    - "III — নিজের সাধ্য দিয়ে কাজ করা":
+      - "অধ্যায় 12, প্রথম ঘণ্টাগুলোর পাঁচটি ধাপ": guides/disaster-field-guide/bn/chapters/ch12-five-steps-first-hours-bn.md
+      - "অধ্যায় 13, তাৎক্ষণিক প্রতিক্রিয়া: প্রথম 72 ঘণ্টা": guides/disaster-field-guide/bn/chapters/ch13-immediate-response-72h-bn.md
+      - "অধ্যায় 14, স্থিতিশীলকরণ: 72 ঘণ্টা থেকে 2 সপ্তাহ": guides/disaster-field-guide/bn/chapters/ch14-stabilization-bn.md
+      - "অধ্যায় 15, মাঠপর্যায়ে স্বেচ্ছাসেবকদের নেতৃত্ব দেওয়া": guides/disaster-field-guide/bn/chapters/ch15-lead-volunteers-bn.md
+      - "অধ্যায় 16, সংকটে যোগাযোগ": guides/disaster-field-guide/bn/chapters/ch16-communicate-in-crisis-bn.md
+      - "অধ্যায় 17, মনস্তাত্ত্বিক সহায়তা": guides/disaster-field-guide/bn/chapters/ch17-psychological-support-bn.md
+    - "IV — রোটারি নেটওয়ার্ক সক্রিয় করা":
+      - "অধ্যায় 18, District: আপনার প্রথম মিত্র": guides/disaster-field-guide/bn/chapters/ch18-district-first-ally-bn.md
+      - "অধ্যায় 19, The Rotary Foundation: 7টি অর্থায়ন ব্যবস্থা": guides/disaster-field-guide/bn/chapters/ch19-foundation-7-mechanisms-bn.md
+      - "অধ্যায় 20, RAG-সমূহ: আপনার হাতের নাগালে বৈশ্বিক দক্ষতা": guides/disaster-field-guide/bn/chapters/ch20-rags-expertise-bn.md
+      - "অধ্যায় 21, Rotary-এর বাইরের অংশীদার: আপনি যা ইতিমধ্যে জানেন তা আনুষ্ঠানিক করে তোলা": guides/disaster-field-guide/bn/chapters/ch21-partners-outside-rotary-bn.md
+      - "অধ্যায় 22, মাঠপর্যায়ে সমন্বয়": guides/disaster-field-guide/bn/chapters/ch22-coordinate-on-ground-bn.md
+    - "V — তারপর — পুনর্গঠন ও এগিয়ে চলা":
+      - "অধ্যায় 23, প্রতিক্রিয়া থেকে পুনরুদ্ধারে": guides/disaster-field-guide/bn/chapters/ch23-response-to-recovery-bn.md
+      - "অধ্যায় 24, নথিভুক্ত ও প্রতিবেদন করা": guides/disaster-field-guide/bn/chapters/ch24-document-report-bn.md
+      - "অধ্যায় 25, ডিব্রিফ করুন এবং উন্নত হোন": guides/disaster-field-guide/bn/chapters/ch25-debrief-improve-bn.md
+    - "VI — দুর্যোগ কার্ড":
+      - "অধ্যায় ২৬, দুর্যোগ কার্ড: দ্রুত রেফারেন্সে ২৭টি ধরন": guides/disaster-field-guide/bn/chapters/ch26-disaster-cards-bn.md
+      - "অধ্যায় 27, গভীর বিশ্লেষণ: চারটি উচ্চ-জটিলতার দুর্যোগ": guides/disaster-field-guide/bn/chapters/ch27-deep-dives-bn.md
+    - "VII — পরিশিষ্ট ও উপকরণ":
+      - "পরিশিষ্ট A, পরিচালনগত ফর্ম": guides/disaster-field-guide/bn/chapters/annex-a-forms-bn.md
+      - "পরিশিষ্ট B, যোগাযোগ নির্দেশিকা": guides/disaster-field-guide/bn/chapters/annex-b-contacts-bn.md
+      - "পরিশিষ্ট C, শব্দকোষ": guides/disaster-field-guide/bn/chapters/annex-c-glossary-bn.md
+      - "পরিশিষ্ট D, অনলাইন সম্পদ": guides/disaster-field-guide/bn/chapters/annex-d-resources-bn.md
+  - Panduan (ID):
+    - "Sebelum Anda membaca — edisi dalam penyusunan": guides/disaster-field-guide/id/chapters/prototype-notice-en-id.md
+    - "Prakata, Dua klub, satu badai yang sama": guides/disaster-field-guide/id/chapters/preface-two-clubs-id.md
+    - "PEMBUKA":
+      - "Bab 0, Doktrin dan Standar Minimum": guides/disaster-field-guide/id/chapters/ch00-doctrine-minimum-standard-id.md
+    - "I — MEMAHAMI":
+      - "Bab 1, Mengapa buku ini": guides/disaster-field-guide/id/chapters/ch01-why-this-book-id.md
+      - "Bab 2, Ekosistem Rotary untuk respons bencana": guides/disaster-field-guide/id/chapters/ch02-rotary-ecosystem-id.md
+      - "Bab 3, Kenali risikomu": guides/disaster-field-guide/id/chapters/ch03-know-your-risks-id.md
+      - "Bab 4, Prinsip-prinsip kemanusiaan dan batas-batas tindakan": guides/disaster-field-guide/id/chapters/ch04-humanitarian-principles-id.md
+    - "II — BERSIAP":
+      - "Bab 5, Struktur respons klub": guides/disaster-field-guide/id/chapters/ch05-club-response-structure-id.md
+      - "Bab 6, Persiapan pribadi seorang Rotarian": guides/disaster-field-guide/id/chapters/ch06-personal-preparation-id.md
+      - "Bab 7, Menginventarisasi modal klub": guides/disaster-field-guide/id/chapters/ch07-club-capital-id.md
+      - "Bab 8, Komunikasi darurat": guides/disaster-field-guide/id/chapters/ch08-emergency-communication-id.md
+      - "Bab 9, Aktifkan jaringan Anda sebelum bencana": guides/disaster-field-guide/id/chapters/ch09-activate-networks-before-id.md
+      - "Bab 10, Berlatih dan mempraktikkan": guides/disaster-field-guide/id/chapters/ch10-train-practice-id.md
+      - "Bab 11, Dana Darurat Klub": guides/disaster-field-guide/id/chapters/ch11-emergency-fund-id.md
+    - "III — BERTINDAK DENGAN CARA KITA SENDIRI":
+      - "Bab 12, Lima Langkah Jam-Jam Pertama": guides/disaster-field-guide/id/chapters/ch12-five-steps-first-hours-id.md
+      - "Bab 13, Respons segera: 72 jam pertama": guides/disaster-field-guide/id/chapters/ch13-immediate-response-72h-id.md
+      - "Bab 14, Stabilisasi: dari 72 jam ke 2 minggu": guides/disaster-field-guide/id/chapters/ch14-stabilization-id.md
+      - "Bab 15, Memimpin relawan di lapangan": guides/disaster-field-guide/id/chapters/ch15-lead-volunteers-id.md
+      - "Bab 16, Berkomunikasi dalam krisis": guides/disaster-field-guide/id/chapters/ch16-communicate-in-crisis-id.md
+      - "Bab 17, Dukungan psikologis": guides/disaster-field-guide/id/chapters/ch17-psychological-support-id.md
+    - "IV — MENGAKTIFKAN JARINGAN":
+      - "Bab 18, Distrik: sekutu pertama Anda": guides/disaster-field-guide/id/chapters/ch18-district-first-ally-id.md
+      - "Bab 19, The Rotary Foundation: 7 mekanisme pendanaan": guides/disaster-field-guide/id/chapters/ch19-foundation-7-mechanisms-id.md
+      - "Bab 20, RAG: keahlian dunia dalam genggaman": guides/disaster-field-guide/id/chapters/ch20-rags-expertise-id.md
+      - "Bab 21, Mitra di luar Rotary: memformalkan apa yang sudah Anda kenal": guides/disaster-field-guide/id/chapters/ch21-partners-outside-rotary-id.md
+      - "Bab 22, Mengoordinasikan di lapangan": guides/disaster-field-guide/id/chapters/ch22-coordinate-on-ground-id.md
+    - "V — SESUDAH: MEMBANGUN KEMBALI DAN MAJU":
+      - "Bab 23, Dari respons ke pemulihan": guides/disaster-field-guide/id/chapters/ch23-response-to-recovery-id.md
+      - "Bab 24, Mendokumentasikan dan melaporkan": guides/disaster-field-guide/id/chapters/ch24-document-report-id.md
+      - "Bab 25, Melakukan pembekalan dan memperbaiki": guides/disaster-field-guide/id/chapters/ch25-debrief-improve-id.md
+    - "VI — KARTU MENURUT JENIS BENCANA":
+      - "Bab 26, Kartu bencana: 27 jenis dalam referensi cepat": guides/disaster-field-guide/id/chapters/ch26-disaster-cards-id.md
+      - "Bab 27, Analisis mendalam: empat bencana berkompleksitas tinggi": guides/disaster-field-guide/id/chapters/ch27-deep-dives-id.md
+    - "VII — LAMPIRAN DAN ALAT":
+      - "Lampiran A, Formulir operasional": guides/disaster-field-guide/id/chapters/annex-a-forms-id.md
+      - "Lampiran B, Direktori kontak": guides/disaster-field-guide/id/chapters/annex-b-contacts-id.md
+      - "Lampiran C, Glosarium dan akronim": guides/disaster-field-guide/id/chapters/annex-c-glossary-id.md
+      - "Lampiran D, Sumber daya daring": guides/disaster-field-guide/id/chapters/annex-d-resources-id.md
+  - Mwongozo (SW):
+    - "Kabla hujasoma — toleo linaloendelea kutayarishwa": guides/disaster-field-guide/sw/chapters/prototype-notice-en-sw.md
+    - "Dibaji, Klabu mbili, dhoruba moja ile ile": guides/disaster-field-guide/sw/chapters/preface-two-clubs-sw.md
+    - "UFUNGUZI":
+      - "Sura ya 0, Mafundisho na Kiwango cha Chini": guides/disaster-field-guide/sw/chapters/ch00-doctrine-minimum-standard-sw.md
+    - "I — KUELEWA":
+      - "Sura ya 1, Kwa nini kitabu hiki": guides/disaster-field-guide/sw/chapters/ch01-why-this-book-sw.md
+      - "Sura ya 2, Mfumo-ikolojia wa Rotary kwa ukabilianaji wa maafa": guides/disaster-field-guide/sw/chapters/ch02-rotary-ecosystem-sw.md
+      - "Sura ya 3, Jua hatari zako": guides/disaster-field-guide/sw/chapters/ch03-know-your-risks-sw.md
+      - "Sura ya 4, Kanuni za kibinadamu na mipaka ya kutenda": guides/disaster-field-guide/sw/chapters/ch04-humanitarian-principles-sw.md
+    - "II — KUJIANDAA":
+      - "Sura ya 5, Muundo wa mwitikio wa klabu": guides/disaster-field-guide/sw/chapters/ch05-club-response-structure-sw.md
+      - "Sura ya 6, Maandalizi binafsi ya Mwanarotary": guides/disaster-field-guide/sw/chapters/ch06-personal-preparation-sw.md
+      - "Sura ya 7, Kuorodhesha mtaji wa klabu": guides/disaster-field-guide/sw/chapters/ch07-club-capital-sw.md
+      - "Sura ya 8, Mawasiliano ya dharura": guides/disaster-field-guide/sw/chapters/ch08-emergency-communication-sw.md
+      - "Sura ya 9, Hamasisha mitandao yako kabla ya maafa": guides/disaster-field-guide/sw/chapters/ch09-activate-networks-before-sw.md
+      - "Sura ya 10, Funza na fanya mazoezi": guides/disaster-field-guide/sw/chapters/ch10-train-practice-sw.md
+      - "Sura ya 11, Fedha ya Dharura ya Klabu": guides/disaster-field-guide/sw/chapters/ch11-emergency-fund-sw.md
+    - "III — KUCHUKUA HATUA KWA RASILIMALI ZETU WENYEWE":
+      - "Sura ya 12, Hatua Tano za Saa za Kwanza": guides/disaster-field-guide/sw/chapters/ch12-five-steps-first-hours-sw.md
+      - "Sura ya 13, Jibu la papo hapo: saa 72 za kwanza": guides/disaster-field-guide/sw/chapters/ch13-immediate-response-72h-sw.md
+      - "Sura ya 14, Uimarishaji: kutoka saa 72 hadi wiki 2": guides/disaster-field-guide/sw/chapters/ch14-stabilization-sw.md
+      - "Sura ya 15, Kuongoza wajitolea uwandani": guides/disaster-field-guide/sw/chapters/ch15-lead-volunteers-sw.md
+      - "Sura ya 16, Kuwasiliana katika mgogoro": guides/disaster-field-guide/sw/chapters/ch16-communicate-in-crisis-sw.md
+      - "Sura ya 17, Msaada wa kisaikolojia": guides/disaster-field-guide/sw/chapters/ch17-psychological-support-sw.md
+    - "IV — AMILISHA MTANDAO":
+      - "Sura ya 18, Wilaya: mshirika wako wa kwanza": guides/disaster-field-guide/sw/chapters/ch18-district-first-ally-sw.md
+      - "Sura ya 19, The Rotary Foundation: njia 7 za ufadhili": guides/disaster-field-guide/sw/chapters/ch19-foundation-7-mechanisms-sw.md
+      - "Sura ya 20, RAGs: utaalamu wa kimataifa mkononi mwako": guides/disaster-field-guide/sw/chapters/ch20-rags-expertise-sw.md
+      - "Sura ya 21, Washirika nje ya Rotary: kurasimisha kile unachokijua tayari": guides/disaster-field-guide/sw/chapters/ch21-partners-outside-rotary-sw.md
+      - "Sura ya 22, Kuratibu uwanjani": guides/disaster-field-guide/sw/chapters/ch22-coordinate-on-ground-sw.md
+    - "V — BAADAYE: KUJENGA UPYA NA KUSONGA MBELE":
+      - "Sura ya 23, Kutoka jibu hadi kupona": guides/disaster-field-guide/sw/chapters/ch23-response-to-recovery-sw.md
+      - "Sura ya 24, Kuandika na kuripoti": guides/disaster-field-guide/sw/chapters/ch24-document-report-sw.md
+      - "Sura ya 25, Kutafakari na kuboresha": guides/disaster-field-guide/sw/chapters/ch25-debrief-improve-sw.md
+    - "VI — KADI ZA MAAFA":
+      - "Sura ya 26, Kadi za maafa: aina 27 kwa rejea ya haraka": guides/disaster-field-guide/sw/chapters/ch26-disaster-cards-sw.md
+      - "Sura ya 27, Uchambuzi wa kina: majanga manne yenye utata mkubwa": guides/disaster-field-guide/sw/chapters/ch27-deep-dives-sw.md
+    - "VII — VIAMBATISHO NA ZANA":
+      - "Kiambatisho A, Fomu za Uendeshaji": guides/disaster-field-guide/sw/chapters/annex-a-forms-sw.md
+      - "Kiambatisho B, Orodha ya Anwani": guides/disaster-field-guide/sw/chapters/annex-b-contacts-sw.md
+      - "Kiambatisho C, Kamusi ya Maneno": guides/disaster-field-guide/sw/chapters/annex-c-glossary-sw.md
+      - "Kiambatisho D, Rasilimali za Mtandaoni": guides/disaster-field-guide/sw/chapters/annex-d-resources-sw.md
+  - Gabay (TL):
+    - "Bago mo basahin — edisyong ginagawa pa": guides/disaster-field-guide/tl/chapters/prototype-notice-en-tl.md
+    - "Paunang Salita, Dalawang club, iisang bagyo": guides/disaster-field-guide/tl/chapters/preface-two-clubs-tl.md
+    - "PAGBUBUKAS":
+      - "Kabanata 0, Doktrina at Pinakamababang Pamantayan": guides/disaster-field-guide/tl/chapters/ch00-doctrine-minimum-standard-tl.md
+    - "I — UNAWAIN":
+      - "Kabanata 1, Bakit ang aklat na ito": guides/disaster-field-guide/tl/chapters/ch01-why-this-book-tl.md
+      - "Kabanata 2, Ang ekosistema ng Rotary para sa pagtugon sa sakuna": guides/disaster-field-guide/tl/chapters/ch02-rotary-ecosystem-tl.md
+      - "Kabanata 3, Kilalanin ang iyong mga panganib": guides/disaster-field-guide/tl/chapters/ch03-know-your-risks-tl.md
+      - "Kabanata 4, Mga prinsipyong humanitaryo at hangganan ng pagkilos": guides/disaster-field-guide/tl/chapters/ch04-humanitarian-principles-tl.md
+    - "II — MAGHANDA":
+      - "Kabanata 5, Ang istruktura ng pagtugon ng club": guides/disaster-field-guide/tl/chapters/ch05-club-response-structure-tl.md
+      - "Kabanata 6, Personal na paghahanda ng Rotarian": guides/disaster-field-guide/tl/chapters/ch06-personal-preparation-tl.md
+      - "Kabanata 7, Pag-imbentaryo ng kapital ng club": guides/disaster-field-guide/tl/chapters/ch07-club-capital-tl.md
+      - "Kabanata 8, Komunikasyon sa emerhensiya": guides/disaster-field-guide/tl/chapters/ch08-emergency-communication-tl.md
+      - "Kabanata 9, I-activate ang iyong mga network bago ang sakuna": guides/disaster-field-guide/tl/chapters/ch09-activate-networks-before-tl.md
+      - "Kabanata 10, Magsanay at magpraktis": guides/disaster-field-guide/tl/chapters/ch10-train-practice-tl.md
+      - "Kabanata 11, Emergency Fund ng Club": guides/disaster-field-guide/tl/chapters/ch11-emergency-fund-tl.md
+    - "III — KUMILOS SA SARILING LAKAS":
+      - "Kabanata 12, Ang Limang Hakbang ng mga Unang Oras": guides/disaster-field-guide/tl/chapters/ch12-five-steps-first-hours-tl.md
+      - "Kabanata 13, Agarang pagtugon: ang unang 72 oras": guides/disaster-field-guide/tl/chapters/ch13-immediate-response-72h-tl.md
+      - "Kabanata 14, Estabilisasyon: mula 72 oras hanggang 2 linggo": guides/disaster-field-guide/tl/chapters/ch14-stabilization-tl.md
+      - "Kabanata 15, Pamumuno sa mga boluntaryo sa larangan": guides/disaster-field-guide/tl/chapters/ch15-lead-volunteers-tl.md
+      - "Kabanata 16, Pakikipag-komunika sa isang krisis": guides/disaster-field-guide/tl/chapters/ch16-communicate-in-crisis-tl.md
+      - "Kabanata 17, Suportang sikolohikal": guides/disaster-field-guide/tl/chapters/ch17-psychological-support-tl.md
+    - "IV — BUHAYIN ANG NETWORK":
+      - "Kabanata 18, Ang District: ang iyong unang kaalyado": guides/disaster-field-guide/tl/chapters/ch18-district-first-ally-tl.md
+      - "Kabanata 19, The Rotary Foundation: 7 mekanismo ng pagpopondo": guides/disaster-field-guide/tl/chapters/ch19-foundation-7-mechanisms-tl.md
+      - "Kabanata 20, Ang mga RAG: pandaigdigang kadalubhasaan sa dulo ng iyong mga daliri": guides/disaster-field-guide/tl/chapters/ch20-rags-expertise-tl.md
+      - "Kabanata 21, Mga kasosyo sa labas ng Rotary: pormalisahin ang kilala mo na": guides/disaster-field-guide/tl/chapters/ch21-partners-outside-rotary-tl.md
+      - "Kabanata 22, Koordinasyon sa lupa": guides/disaster-field-guide/tl/chapters/ch22-coordinate-on-ground-tl.md
+    - "V — PAGKATAPOS: MULING PAGTATAYO AT PAG-USBONG":
+      - "Kabanata 23, Mula tugon patungo sa pagbangon": guides/disaster-field-guide/tl/chapters/ch23-response-to-recovery-tl.md
+      - "Kabanata 24, Idokumento at iulat": guides/disaster-field-guide/tl/chapters/ch24-document-report-tl.md
+      - "Kabanata 25, Mag-debrief at magpabuti": guides/disaster-field-guide/tl/chapters/ch25-debrief-improve-tl.md
+    - "VI — MGA FICHA AYON SA URI NG SAKUNA":
+      - "Kabanata 26, Mga disaster card: 27 uri sa mabilisang sanggunian": guides/disaster-field-guide/tl/chapters/ch26-disaster-cards-tl.md
+      - "Kabanata 27, Malalim na pagsusuri: apat na napakakomplikadong sakuna": guides/disaster-field-guide/tl/chapters/ch27-deep-dives-tl.md
+    - "VII — MGA APENDISE AT KASANGKAPAN":
+      - "Annex A, Mga Operational na Form": guides/disaster-field-guide/tl/chapters/annex-a-forms-tl.md
+      - "Apendiks B, Direktoryo ng Kontak": guides/disaster-field-guide/tl/chapters/annex-b-contacts-tl.md
+      - "Apendiks C, Glosaryo": guides/disaster-field-guide/tl/chapters/annex-c-glossary-tl.md
+      - "Apendiks D, Mga Rekurso Online": guides/disaster-field-guide/tl/chapters/annex-d-resources-tl.md
+  - Kılavuz (TR):
+    - "Okumadan önce — hazırlık aşamasındaki baskı": guides/disaster-field-guide/tr/chapters/prototype-notice-en-tr.md
+    - "Önsöz, İki kulüp, aynı fırtına": guides/disaster-field-guide/tr/chapters/preface-two-clubs-tr.md
+    - "AÇILIŞ":
+      - "Bölüm 0, Doktrin ve Asgari Standart": guides/disaster-field-guide/tr/chapters/ch00-doctrine-minimum-standard-tr.md
+    - "I — ANLAMAK":
+      - "Bölüm 1, Bu kitap neden": guides/disaster-field-guide/tr/chapters/ch01-why-this-book-tr.md
+      - "Bölüm 2, Afet müdahalesi için Rotary ekosistemi": guides/disaster-field-guide/tr/chapters/ch02-rotary-ecosystem-tr.md
+      - "Bölüm 3, Risklerinizi tanıyın": guides/disaster-field-guide/tr/chapters/ch03-know-your-risks-tr.md
+      - "Bölüm 4, İnsani ilkeler ve eylem sınırları": guides/disaster-field-guide/tr/chapters/ch04-humanitarian-principles-tr.md
+    - "II — HAZIRLANMAK":
+      - "Bölüm 5, Kulübün müdahale yapısı": guides/disaster-field-guide/tr/chapters/ch05-club-response-structure-tr.md
+      - "Bölüm 6, Rotaryenin kişisel hazırlığı": guides/disaster-field-guide/tr/chapters/ch06-personal-preparation-tr.md
+      - "Bölüm 7, Kulübün sermayesinin envanterini çıkarmak": guides/disaster-field-guide/tr/chapters/ch07-club-capital-tr.md
+      - "Bölüm 8, Acil durum iletişimi": guides/disaster-field-guide/tr/chapters/ch08-emergency-communication-tr.md
+      - "Bölüm 9, Ağlarınızı afetten önce harekete geçirin": guides/disaster-field-guide/tr/chapters/ch09-activate-networks-before-tr.md
+      - "Bölüm 10, Eğit ve prova et": guides/disaster-field-guide/tr/chapters/ch10-train-practice-tr.md
+      - "Bölüm 11, Kulüp Acil Durum Fonu": guides/disaster-field-guide/tr/chapters/ch11-emergency-fund-tr.md
+    - "III — KENDİ İMKÂNLARIMIZLA HAREKET ETMEK":
+      - "Bölüm 12, İlk Saatlerin Beş Adımı": guides/disaster-field-guide/tr/chapters/ch12-five-steps-first-hours-tr.md
+      - "Bölüm 13, Anlık müdahale: ilk 72 saat": guides/disaster-field-guide/tr/chapters/ch13-immediate-response-72h-tr.md
+      - "Bölüm 14, Sabitleme: 72 saatten 2 haftaya": guides/disaster-field-guide/tr/chapters/ch14-stabilization-tr.md
+      - "Bölüm 15, Sahada gönüllülere liderlik etmek": guides/disaster-field-guide/tr/chapters/ch15-lead-volunteers-tr.md
+      - "Bölüm 16, Kriz anında iletişim kurmak": guides/disaster-field-guide/tr/chapters/ch16-communicate-in-crisis-tr.md
+      - "Bölüm 17, Psikolojik destek": guides/disaster-field-guide/tr/chapters/ch17-psychological-support-tr.md
+    - "IV — AĞI HAREKETE GEÇİRMEK":
+      - "Bölüm 18, Bölge: ilk müttefikiniz": guides/disaster-field-guide/tr/chapters/ch18-district-first-ally-tr.md
+      - "Bölüm 19, Rotary Vakfı: 7 finansman mekanizması": guides/disaster-field-guide/tr/chapters/ch19-foundation-7-mechanisms-tr.md
+      - "Bölüm 20, RAG'ler: parmaklarınızın ucunda küresel uzmanlık": guides/disaster-field-guide/tr/chapters/ch20-rags-expertise-tr.md
+      - "Bölüm 21, Rotary dışındaki ortaklar: zaten bildiğinizi resmileştirmek": guides/disaster-field-guide/tr/chapters/ch21-partners-outside-rotary-tr.md
+      - "Bölüm 22, Sahada koordinasyon": guides/disaster-field-guide/tr/chapters/ch22-coordinate-on-ground-tr.md
+    - "V — SONRASI: YENİDEN İNŞA ETMEK VE İLERLEMEK":
+      - "Bölüm 23, Müdahaleden toparlanmaya": guides/disaster-field-guide/tr/chapters/ch23-response-to-recovery-tr.md
+      - "Bölüm 24, Belgeleme ve raporlama": guides/disaster-field-guide/tr/chapters/ch24-document-report-tr.md
+      - "Bölüm 25, Değerlendirme ve iyileştirme": guides/disaster-field-guide/tr/chapters/ch25-debrief-improve-tr.md
+    - "VI — AFET TÜRLERİNE GÖRE KARTLAR":
+      - "Bölüm 26, Afet kartları: hızlı başvuru için 27 tür": guides/disaster-field-guide/tr/chapters/ch26-disaster-cards-tr.md
+      - "Bölüm 27, Derinlemesine inceleme: yüksek karmaşıklıkta dört afet": guides/disaster-field-guide/tr/chapters/ch27-deep-dives-tr.md
+    - "VII — EKLER VE ARAÇLAR":
+      - "Ek A, Operasyonel Formlar": guides/disaster-field-guide/tr/chapters/annex-a-forms-tr.md
+      - "Ek B, İletişim Rehberi": guides/disaster-field-guide/tr/chapters/annex-b-contacts-tr.md
+      - "Ek C, Sözlük": guides/disaster-field-guide/tr/chapters/annex-c-glossary-tr.md
+      - "Ek D, Çevrimiçi Kaynaklar": guides/disaster-field-guide/tr/chapters/annex-d-resources-tr.md
+  - मार्गदर्शक (NE):
+    - "पढ्नुअघि — निर्माणाधीन संस्करण": guides/disaster-field-guide/ne/chapters/prototype-notice-en-ne.md
+    - "प्रस्तावना, दुई क्लब, एउटै आँधीबेहरी": guides/disaster-field-guide/ne/chapters/preface-two-clubs-ne.md
+    - "सुरुवात":
+      - "अध्याय 0, सिद्धान्त र न्यूनतम मापदण्ड": guides/disaster-field-guide/ne/chapters/ch00-doctrine-minimum-standard-ne.md
+    - "भाग I — बुझ्नु":
+      - "अध्याय 1, यो पुस्तक किन": guides/disaster-field-guide/ne/chapters/ch01-why-this-book-ne.md
+      - "अध्याय 2, विपद् प्रतिकार्यका लागि रोटरी पारिस्थितिकी प्रणाली": guides/disaster-field-guide/ne/chapters/ch02-rotary-ecosystem-ne.md
+      - "अध्याय 3, आफ्नो जोखिम चिन्नुहोस्": guides/disaster-field-guide/ne/chapters/ch03-know-your-risks-ne.md
+      - "अध्याय 4, मानवीय सिद्धान्त र कार्यको सीमा": guides/disaster-field-guide/ne/chapters/ch04-humanitarian-principles-ne.md
+    - "भाग II — तयारी":
+      - "अध्याय 5, क्लबको प्रतिकार्य संरचना": guides/disaster-field-guide/ne/chapters/ch05-club-response-structure-ne.md
+      - "अध्याय 6, रोटेरियनको व्यक्तिगत तयारी": guides/disaster-field-guide/ne/chapters/ch06-personal-preparation-ne.md
+      - "अध्याय 7, क्लबको पुँजीको सूची बनाउने": guides/disaster-field-guide/ne/chapters/ch07-club-capital-ne.md
+      - "अध्याय 8, आपत्कालीन सञ्चार": guides/disaster-field-guide/ne/chapters/ch08-emergency-communication-ne.md
+      - "अध्याय 9, विपद् अघि आफ्ना सञ्जाल सक्रिय गर्नुहोस्": guides/disaster-field-guide/ne/chapters/ch09-activate-networks-before-ne.md
+      - "अध्याय 10, तालिम र अभ्यास": guides/disaster-field-guide/ne/chapters/ch10-train-practice-ne.md
+      - "अध्याय 11, क्लब आपत्कालीन कोष": guides/disaster-field-guide/ne/chapters/ch11-emergency-fund-ne.md
+    - "भाग III — आफ्नै साधनले कार्य गर्ने":
+      - "अध्याय 12, पहिलो घण्टाका पाँच चरण": guides/disaster-field-guide/ne/chapters/ch12-five-steps-first-hours-ne.md
+      - "अध्याय 13, तत्काल प्रतिकार्य: पहिलो ७२ घण्टा": guides/disaster-field-guide/ne/chapters/ch13-immediate-response-72h-ne.md
+      - "अध्याय 14, स्थिरीकरण: ७२ घण्टादेखि २ हप्तासम्म": guides/disaster-field-guide/ne/chapters/ch14-stabilization-ne.md
+      - "अध्याय 15, फिल्डमा स्वयंसेवक परिचालन": guides/disaster-field-guide/ne/chapters/ch15-lead-volunteers-ne.md
+      - "अध्याय 16, संकटमा सञ्चार": guides/disaster-field-guide/ne/chapters/ch16-communicate-in-crisis-ne.md
+      - "अध्याय 17, मनोसामाजिक सहयोग": guides/disaster-field-guide/ne/chapters/ch17-psychological-support-ne.md
+    - "भाग IV — नेटवर्क सक्रिय गर्ने":
+      - "अध्याय 18, जिल्ला: तपाईंको पहिलो सहयोगी": guides/disaster-field-guide/ne/chapters/ch18-district-first-ally-ne.md
+      - "अध्याय 19, रोटरी फाउन्डेसन: ७ वित्तपोषण संयन्त्र": guides/disaster-field-guide/ne/chapters/ch19-foundation-7-mechanisms-ne.md
+      - "अध्याय 20, RAGs: तपाईंको पहुँचमा विश्वव्यापी विशेषज्ञता": guides/disaster-field-guide/ne/chapters/ch20-rags-expertise-ne.md
+      - "अध्याय 21, रोटरी बाहिरका साझेदार: पहिल्यै थाहा भएको कुरालाई औपचारिक बनाउने": guides/disaster-field-guide/ne/chapters/ch21-partners-outside-rotary-ne.md
+      - "अध्याय 22, फिल्डमा समन्वय": guides/disaster-field-guide/ne/chapters/ch22-coordinate-on-ground-ne.md
+    - "भाग V — त्यसपछि: पुनर्निर्माण र प्रगति":
+      - "अध्याय 23, प्रतिकार्यबाट पुनर्लाभतर्फ": guides/disaster-field-guide/ne/chapters/ch23-response-to-recovery-ne.md
+      - "अध्याय 24, अभिलेखीकरण र प्रतिवेदन": guides/disaster-field-guide/ne/chapters/ch24-document-report-ne.md
+      - "अध्याय 25, समीक्षा र सुधार": guides/disaster-field-guide/ne/chapters/ch25-debrief-improve-ne.md
+    - "भाग VI — विपद् कार्डहरू":
+      - "अध्याय 26, विपद् कार्ड: छिटो सन्दर्भका लागि २७ प्रकार": guides/disaster-field-guide/ne/chapters/ch26-disaster-cards-ne.md
+      - "अध्याय 27, गहिरो विश्लेषण: उच्च जटिलताका चार विपद्": guides/disaster-field-guide/ne/chapters/ch27-deep-dives-ne.md
+    - "भाग VII — अनुसूची र उपकरण":
+      - "अनुसूची A, सञ्चालन फारामहरू": guides/disaster-field-guide/ne/chapters/annex-a-forms-ne.md
+      - "अनुसूची B, सम्पर्क निर्देशिका": guides/disaster-field-guide/ne/chapters/annex-b-contacts-ne.md
+      - "अनुसूची C, शब्दावली": guides/disaster-field-guide/ne/chapters/annex-c-glossary-ne.md
+      - "अनुसूची D, अनलाइन स्रोतहरू": guides/disaster-field-guide/ne/chapters/annex-d-resources-ne.md
+  # BEGIN bonus-rotary (généré par scripts/build_bonus_rotary.py, ne pas éditer à la main)
+  - Bonus:
+    - "Community Economic Development":
+      - guides/community-economic-development/index.md
+      - Wiki (EN):
+        - "Chapter 0, CED Doctrine and Minimum Standard": guides/community-economic-development/en/chapters/ch-00-ced-doctrine-and-minimum-standard.md
+        - "Part I, UNDERSTAND":
+          - guides/community-economic-development/en/chapters/part-1-understand/index.md
+          - "Chapter 1, Why This Book": guides/community-economic-development/en/chapters/part-1-understand/ch-01-why-this-book.md
+          - "Chapter 2, The Rotary Ecosystem for CED": guides/community-economic-development/en/chapters/part-1-understand/ch-02-the-rotary-ecosystem-for-ced.md
+          - "Chapter 3, An Economic Diagnosis of Your Area": guides/community-economic-development/en/chapters/part-1-understand/ch-03-an-economic-diagnosis-of-your.md
+          - "Chapter 4, CED Principles and Ethics": guides/community-economic-development/en/chapters/part-1-understand/ch-04-ced-principles-and-ethics.md
+        - "Part II, PREPARE":
+          - guides/community-economic-development/en/chapters/part-2-prepare/index.md
+          - "Chapter 5, The Club's CED Structure": guides/community-economic-development/en/chapters/part-2-prepare/ch-05-the-club-s-ced-structure.md
+          - "Chapter 6, Preparing the Rotarian Who Takes On CED": guides/community-economic-development/en/chapters/part-2-prepare/ch-06-preparing-the-rotarian-who-takes.md
+          - "Chapter 7, Taking Stock of the Club's Assets for CED": guides/community-economic-development/en/chapters/part-2-prepare/ch-07-taking-stock-of-the-club.md
+          - "Chapter 8, Activating Networks Before the Project": guides/community-economic-development/en/chapters/part-2-prepare/ch-08-activating-networks-before-the-project.md
+          - "Chapter 9, The Community Needs Assessment: Cornerstone of the Project": guides/community-economic-development/en/chapters/part-2-prepare/ch-09-the-community-needs-assessment-cornerstone.md
+        - "Part III, ACT: THE FIVE CED FAMILIES":
+          - guides/community-economic-development/en/chapters/part-3-act-the-five-ced/index.md
+          - "Chapter 10, Microfinance and Financial Inclusion": guides/community-economic-development/en/chapters/part-3-act-the-five-ced/ch-10-microfinance-and-financial-inclusion.md
+          - "Chapter 11, Vocational Training and Job Placement": guides/community-economic-development/en/chapters/part-3-act-the-five-ced/ch-11-vocational-training-and-job-placement.md
+          - "Chapter 12, Value Chain Development": guides/community-economic-development/en/chapters/part-3-act-the-five-ced/ch-12-value-chain-development.md
+          - "Chapter 13, Cooperatives and Collective Entrepreneurship": guides/community-economic-development/en/chapters/part-3-act-the-five-ced/ch-13-cooperatives-and-collective-entrepreneurship.md
+          - "Chapter 14, Integrated Local Development": guides/community-economic-development/en/chapters/part-3-act-the-five-ced/ch-14-integrated-local-development.md
+        - "Part IV, ACTIVATE THE NETWORK":
+          - guides/community-economic-development/en/chapters/part-4-activate-the-network/index.md
+          - "Chapter 15, The District as Your First CED Ally": guides/community-economic-development/en/chapters/part-4-activate-the-network/ch-15-the-district-as-your-first.md
+          - "Chapter 16, The Rotary Foundation and CED Global Grants": guides/community-economic-development/en/chapters/part-4-activate-the-network/ch-16-the-rotary-foundation-and-ced.md
+          - "Chapter 17, RAGCED as an Expert Partner": guides/community-economic-development/en/chapters/part-4-activate-the-network/ch-17-ragced-as-an-expert-partner.md
+          - "Chapter 18, Other Rotary Action Groups That Complement CED": guides/community-economic-development/en/chapters/part-4-activate-the-network/ch-18-other-rotary-action-groups-that.md
+          - "Chapter 19, Partners Outside Rotary": guides/community-economic-development/en/chapters/part-4-activate-the-network/ch-19-partners-outside-rotary.md
+          - "Chapter 20, Coordinating in the Field": guides/community-economic-development/en/chapters/part-4-activate-the-network/ch-20-coordinating-in-the-field.md
+        - "Part V, AFTERWARD: SUSTAINABILITY AND SCALE":
+          - guides/community-economic-development/en/chapters/part-5-afterward-sustainability-and-scale/index.md
+          - "Chapter 21, From Project to Sustainability": guides/community-economic-development/en/chapters/part-5-afterward-sustainability-and-scale/ch-21-from-project-to-sustainability.md
+          - "Chapter 22, Documenting and Reporting": guides/community-economic-development/en/chapters/part-5-afterward-sustainability-and-scale/ch-22-documenting-and-reporting.md
+          - "Chapter 23, Debriefing and Improving": guides/community-economic-development/en/chapters/part-5-afterward-sustainability-and-scale/ch-23-debriefing-and-improving.md
+          - "Chapter 24, Scaling Up": guides/community-economic-development/en/chapters/part-5-afterward-sustainability-and-scale/ch-24-scaling-up.md
+        - "Chapter 25, Practical Sheets by Type of CED Project": guides/community-economic-development/en/chapters/ch-25-practical-sheets-by-type.md
+        - "Appendices":
+          - "Appendix A, Operational Forms": guides/community-economic-development/en/chapters/appendices/appendix-a-operational-forms.md
+          - "Appendix B, Contact Directory": guides/community-economic-development/en/chapters/appendices/appendix-b-contact-directory.md
+          - "Appendix C, Glossary": guides/community-economic-development/en/chapters/appendices/appendix-c-glossary.md
+          - "Appendix D, Online Resources": guides/community-economic-development/en/chapters/appendices/appendix-d-online-resources.md
+      - Version française:
+        - "Présentation et PDF": guides/community-economic-development/presentation-fr.md
+        - "Chapitre 0, Doctrine et standard minimal du CED": guides/community-economic-development/fr/chapters/chapitre-00-doctrine-et-standard-minimal.md
+        - "Partie I, COMPRENDRE":
+          - guides/community-economic-development/fr/chapters/partie-1-comprendre/index.md
+          - "Chapitre 1, Pourquoi ce livre": guides/community-economic-development/fr/chapters/partie-1-comprendre/chapitre-01-pourquoi-ce-livre.md
+          - "Chapitre 2, L'écosystème Rotary pour le CED": guides/community-economic-development/fr/chapters/partie-1-comprendre/chapitre-02-l-ecosysteme-rotary-pour.md
+          - "Chapitre 3, Diagnostic économique de son territoire": guides/community-economic-development/fr/chapters/partie-1-comprendre/chapitre-03-diagnostic-economique-de-son-territoire.md
+          - "Chapitre 4, Principes et éthique du CED": guides/community-economic-development/fr/chapters/partie-1-comprendre/chapitre-04-principes-et-ethique-du-ced.md
+        - "Partie II, SE PRÉPARER":
+          - guides/community-economic-development/fr/chapters/partie-2-se-preparer/index.md
+          - "Chapitre 5, La structure CED du club": guides/community-economic-development/fr/chapters/partie-2-se-preparer/chapitre-05-la-structure-ced-du-club.md
+          - "Chapitre 6, Préparation du Rotarien engagé en CED": guides/community-economic-development/fr/chapters/partie-2-se-preparer/chapitre-06-preparation-du-rotarien-engage-en.md
+          - "Chapitre 7, Inventorier le capital du club pour le CED": guides/community-economic-development/fr/chapters/partie-2-se-preparer/chapitre-07-inventorier-le-capital-du-club.md
+          - "Chapitre 8, Activer les réseaux avant le projet": guides/community-economic-development/fr/chapters/partie-2-se-preparer/chapitre-08-activer-les-reseaux-avant.md
+          - "Chapitre 9, Le Community Needs Assessment : pierre angulaire du projet": guides/community-economic-development/fr/chapters/partie-2-se-preparer/chapitre-09-le-community-needs-assessment-pierre.md
+        - "Partie III, AGIR : LES 5 FAMILLES CED":
+          - guides/community-economic-development/fr/chapters/partie-3-agir-les-5-familles/index.md
+          - "Chapitre 10, Microfinance et inclusion financière": guides/community-economic-development/fr/chapters/partie-3-agir-les-5-familles/chapitre-10-microfinance-et-inclusion-financiere.md
+          - "Chapitre 11, Formation professionnelle et insertion": guides/community-economic-development/fr/chapters/partie-3-agir-les-5-familles/chapitre-11-formation-professionnelle-et-insertion.md
+          - "Chapitre 12, Développement de chaînes de valeur": guides/community-economic-development/fr/chapters/partie-3-agir-les-5-familles/chapitre-12-developpement-de-chaines-de-valeur.md
+          - "Chapitre 13, Coopératives et entrepreneuriat collectif": guides/community-economic-development/fr/chapters/partie-3-agir-les-5-familles/chapitre-13-cooperatives-et-entrepreneuriat-collectif.md
+          - "Chapitre 14, Développement local intégré": guides/community-economic-development/fr/chapters/partie-3-agir-les-5-familles/chapitre-14-developpement-local-integre.md
+        - "Partie IV, ACTIVER LE RÉSEAU":
+          - guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/index.md
+          - "Chapitre 15, Le district comme premier allié CED": guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/chapitre-15-le-district-comme-premier-allie.md
+          - "Chapitre 16, La Fondation Rotary et les Global Grants CED": guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/chapitre-16-la-fondation-rotary.md
+          - "Chapitre 17, Le RAGCED comme partenaire d'expertise": guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/chapitre-17-le-ragced-comme-partenaire.md
+          - "Chapitre 18, Les autres RAGs complémentaires au CED": guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/chapitre-18-les-autres-rags-complementaires-au.md
+          - "Chapitre 19, Partenaires hors Rotary": guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/chapitre-19-partenaires-hors-rotary.md
+          - "Chapitre 20, Coordonner sur le terrain": guides/community-economic-development/fr/chapters/partie-4-activer-le-reseau/chapitre-20-coordonner-sur-le-terrain.md
+        - "Partie V, APRÈS : DURABILITÉ ET ÉCHELLE":
+          - guides/community-economic-development/fr/chapters/partie-5-apres-durabilite-et-echelle/index.md
+          - "Chapitre 21, Du projet à la durabilité": guides/community-economic-development/fr/chapters/partie-5-apres-durabilite-et-echelle/chapitre-21-du-projet-a-la-durabilite.md
+          - "Chapitre 22, Documenter et rapporter": guides/community-economic-development/fr/chapters/partie-5-apres-durabilite-et-echelle/chapitre-22-documenter-et-rapporter.md
+          - "Chapitre 23, Débriefer et améliorer": guides/community-economic-development/fr/chapters/partie-5-apres-durabilite-et-echelle/chapitre-23-debriefer-et-ameliorer.md
+          - "Chapitre 24, Passage à l'échelle": guides/community-economic-development/fr/chapters/partie-5-apres-durabilite-et-echelle/chapitre-24-passage-a-l-echelle.md
+        - "Chapitre 25, Fiches pratiques par type de projet CED": guides/community-economic-development/fr/chapters/chapitre-25-fiches-pratiques-par-type.md
+        - "Annexes":
+          - "Annexe A, Formulaires opérationnels": guides/community-economic-development/fr/chapters/appendices/annexe-a-formulaires-operationnels.md
+          - "Annexe B, Répertoire de contacts": guides/community-economic-development/fr/chapters/appendices/annexe-b-repertoire-de-contacts.md
+          - "Annexe C, Glossaire": guides/community-economic-development/fr/chapters/appendices/annexe-c-glossaire.md
+          - "Annexe D, Ressources en ligne": guides/community-economic-development/fr/chapters/appendices/annexe-d-ressources-en-ligne.md
+    - "Restarting the Local Economy":
+      - guides/restarting-the-local-economy/index.md
+      - Wiki (EN):
+        - "Introduction": guides/restarting-the-local-economy/en/chapters/introduction.md
+        - "Part I, Understand":
+          - guides/restarting-the-local-economy/en/chapters/part-1-understand/index.md
+          - "Chapter 1, Why the Economy Decides Recovery": guides/restarting-the-local-economy/en/chapters/part-1-understand/ch-01-why-the-economy-decides-recovery.md
+          - "Chapter 2, The Four Phases and Who Does What": guides/restarting-the-local-economy/en/chapters/part-1-understand/ch-02-the-four-phases.md
+          - "Chapter 3, Assessing the Economic Damage": guides/restarting-the-local-economy/en/chapters/part-1-understand/ch-03-assessing-the-economic-damage.md
+        - "Part II, Make the Shift":
+          - guides/restarting-the-local-economy/en/chapters/part-2-make-the-shift/index.md
+          - "Chapter 4, From Relief to Recovery, When and How": guides/restarting-the-local-economy/en/chapters/part-2-make-the-shift/ch-04-from-relief-to-recovery.md
+          - "Chapter 5, Do No Harm After a Disaster": guides/restarting-the-local-economy/en/chapters/part-2-make-the-shift/ch-05-do-no-harm.md
+        - "Part III, Restart":
+          - guides/restarting-the-local-economy/en/chapters/part-3-restart/index.md
+          - "Chapter 6, Money: Savings, Credit, and Grants After the Shock": guides/restarting-the-local-economy/en/chapters/part-3-restart/ch-06-money-savings-credit-and-grants.md
+          - "Chapter 7, Skills: Paid Work, Training, and Reconstruction Trades": guides/restarting-the-local-economy/en/chapters/part-3-restart/ch-07-skills-paid-work-training.md
+          - "Chapter 8, Markets: Agriculture, Value Chains, and Cooperatives": guides/restarting-the-local-economy/en/chapters/part-3-restart/ch-08-markets-agriculture-value-chains.md
+          - "Chapter 9, Places: Shops, Marketplaces, and Local Development": guides/restarting-the-local-economy/en/chapters/part-3-restart/ch-09-places-shops-marketplaces-and-local.md
+        - "Part IV, Fund and Organize":
+          - guides/restarting-the-local-economy/en/chapters/part-4-fund-and-organize/index.md
+          - "Chapter 10, Funding the Recovery": guides/restarting-the-local-economy/en/chapters/part-4-fund-and-organize/ch-10-funding-the-recovery.md
+          - "Chapter 11, The Club, the District, and the Action Groups": guides/restarting-the-local-economy/en/chapters/part-4-fund-and-organize/ch-11-the-club-the-district.md
+          - "Chapter 12, Working with Humanitarian Actors": guides/restarting-the-local-economy/en/chapters/part-4-fund-and-organize/ch-12-working-with-humanitarian-actors.md
+        - "Part V, Make It Last":
+          - guides/restarting-the-local-economy/en/chapters/part-5-make-it-last/index.md
+          - "Chapter 13, Monitoring and Proving Results": guides/restarting-the-local-economy/en/chapters/part-5-make-it-last/ch-13-monitoring-and-proving-results.md
+          - "Chapter 14, Exiting and Handing Over": guides/restarting-the-local-economy/en/chapters/part-5-make-it-last/ch-14-exiting-and-handing-over.md
+          - "Chapter 15, Preparing for the Next One": guides/restarting-the-local-economy/en/chapters/part-5-make-it-last/ch-15-preparing-for-the-next-one.md
+        - "Conclusion": guides/restarting-the-local-economy/en/chapters/conclusion.md
+        - "Appendices":
+          - "Appendix A, Rapid Economic Assessment Form": guides/restarting-the-local-economy/en/chapters/appendices/appendix-a-rapid-economic-assessment-form.md
+          - "Appendix B, Recovery File Template": guides/restarting-the-local-economy/en/chapters/appendices/appendix-b-recovery-file-template.md
+          - "Appendix C, Index of Cases": guides/restarting-the-local-economy/en/chapters/appendices/appendix-c-index-of-cases.md
+          - "Appendix D, Glossary": guides/restarting-the-local-economy/en/chapters/appendices/appendix-d-glossary.md
+          - "Appendix E, Sources and Rule Verification": guides/restarting-the-local-economy/en/chapters/appendices/appendix-e-sources-and-rule-verification.md
+      - Version française:
+        - "Présentation et PDF": guides/restarting-the-local-economy/presentation-fr.md
+        - "Introduction": guides/restarting-the-local-economy/fr/chapters/introduction.md
+        - "Partie I, Comprendre":
+          - guides/restarting-the-local-economy/fr/chapters/partie-1-comprendre/index.md
+          - "Chapitre 1, Pourquoi l'économie décide du relèvement": guides/restarting-the-local-economy/fr/chapters/partie-1-comprendre/chapitre-01-pourquoi-l-economie-decide.md
+          - "Chapitre 2, Les quatre temps et qui fait quoi": guides/restarting-the-local-economy/fr/chapters/partie-1-comprendre/chapitre-02-les-quatre-temps.md
+          - "Chapitre 3, Évaluer les dégâts économiques": guides/restarting-the-local-economy/fr/chapters/partie-1-comprendre/chapitre-03-evaluer-les-degats-economiques.md
+        - "Partie II, Basculer":
+          - guides/restarting-the-local-economy/fr/chapters/partie-2-basculer/index.md
+          - "Chapitre 4, De l'urgence au relèvement, quand et comment": guides/restarting-the-local-economy/fr/chapters/partie-2-basculer/chapitre-04-de-l-urgence-au-relevement.md
+          - "Chapitre 5, Ne pas nuire après une catastrophe": guides/restarting-the-local-economy/fr/chapters/partie-2-basculer/chapitre-05-ne-pas-nuire.md
+        - "Partie III, Relancer":
+          - guides/restarting-the-local-economy/fr/chapters/partie-3-relancer/index.md
+          - "Chapitre 6, L'argent : épargne, crédit, subventions après le choc": guides/restarting-the-local-economy/fr/chapters/partie-3-relancer/chapitre-06-l-argent-epargne-credit-subventions.md
+          - "Chapitre 7, Les compétences : travail payé, formation, métiers de la reconstruction": guides/restarting-the-local-economy/fr/chapters/partie-3-relancer/chapitre-07-les-competences-travail-paye-formation.md
+          - "Chapitre 8, Les marchés : agriculture, chaînes de valeur, coopératives": guides/restarting-the-local-economy/fr/chapters/partie-3-relancer/chapitre-08-les-marches-agriculture-chaines.md
+          - "Chapitre 9, Les lieux : commerces, marchés, développement local": guides/restarting-the-local-economy/fr/chapters/partie-3-relancer/chapitre-09-les-lieux-commerces-marches-developpement.md
+        - "Partie IV, Financer et organiser":
+          - guides/restarting-the-local-economy/fr/chapters/partie-4-financer-et-organiser/index.md
+          - "Chapitre 10, Financer le relèvement": guides/restarting-the-local-economy/fr/chapters/partie-4-financer-et-organiser/chapitre-10-financer-le-relevement.md
+          - "Chapitre 11, Le club, le district et les groupes d'action": guides/restarting-the-local-economy/fr/chapters/partie-4-financer-et-organiser/chapitre-11-le-club-le-district.md
+          - "Chapitre 12, Travailler avec les acteurs humanitaires": guides/restarting-the-local-economy/fr/chapters/partie-4-financer-et-organiser/chapitre-12-travailler-avec-les-acteurs-humanitaires.md
+        - "Partie V, Durer":
+          - guides/restarting-the-local-economy/fr/chapters/partie-5-durer/index.md
+          - "Chapitre 13, Suivre et prouver": guides/restarting-the-local-economy/fr/chapters/partie-5-durer/chapitre-13-suivre-et-prouver.md
+          - "Chapitre 14, Sortir et passer le relais": guides/restarting-the-local-economy/fr/chapters/partie-5-durer/chapitre-14-sortir-et-passer-le-relais.md
+          - "Chapitre 15, Se préparer à la prochaine": guides/restarting-the-local-economy/fr/chapters/partie-5-durer/chapitre-15-se-preparer-a-la-prochaine.md
+        - "Conclusion": guides/restarting-the-local-economy/fr/chapters/conclusion.md
+        - "Annexes":
+          - "Annexe A, Fiche d'évaluation économique rapide": guides/restarting-the-local-economy/fr/chapters/appendices/annexe-a-fiche-d-evaluation-economique.md
+          - "Annexe B, Trame du dossier de relèvement": guides/restarting-the-local-economy/fr/chapters/appendices/annexe-b-trame-du-dossier.md
+          - "Annexe C, Index des cas": guides/restarting-the-local-economy/fr/chapters/appendices/annexe-c-index-des-cas.md
+          - "Annexe D, Glossaire": guides/restarting-the-local-economy/fr/chapters/appendices/annexe-d-glossaire.md
+          - "Annexe E, Sources et vérification des règles": guides/restarting-the-local-economy/fr/chapters/appendices/annexe-e-sources-et-verification.md
+  # END bonus-rotary
+  - About: about.md
+# Palette officielle Rotary appliquée par-dessus le thème Material.
+extra_css:
+  - stylesheets/rotary.css
+
+extra_javascript:
+  - javascripts/carousel.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/envelope
+      link: mailto:g.bourgogne.rtn@gmail.com
+
+copyright: >-
+  Work-in-progress edition — content subject to change.
+  Disaster cards & forms under CC BY-NC 4.0. Not affiliated with Rotary International.

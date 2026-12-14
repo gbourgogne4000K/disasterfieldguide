@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+<!--
+  Override :
+  1) Barre « Précédent / Suivant » EN HAUT de chaque page (le footer natif gère
+     le bas) — pour avancer d'un chapitre sans rouvrir le menu sur mobile.
+  2) Bouton « Imprimer / PDF » qui déclenche window.print() : le navigateur
+     propose « Enregistrer au format PDF », ce qui génère un PDF de la page
+     (une seule fiche ou un chapitre). Un CSS d'impression dédié nettoie le
+     rendu (masque menu, en-tête, barres de nav).
+  3) block extrahead : métadonnées SEO (Open Graph, Twitter Cards, canonical,
+     hreflang multilingue, JSON-LD) injectées dans le <head>.
+-->
+
+{# ------------------------------------------------------------------ #}
+{# SEO — balises injectées dans le <head> (Material expose extrahead).  #}
+{# ------------------------------------------------------------------ #}
+{% block extrahead %}
+  {# Langue de la page, dérivée du préfixe d'URL guides/<guide>/<lang>/… #}
+  {% set _seo_langs = ["fr","en","es","pt","de","it","jp","zh","hi","ar","bn","id","sw","tl","tr"] %}
+  {% set _url_parts = (page.url or "").split("/") %}
+  {# namespace : un `set` dans une boucle Jinja ne persiste pas sinon (portée de bloc). #}
+  {% set _ns = namespace(lang="en") %}
+  {% for _p in _url_parts %}
+    {% if _p in _seo_langs %}{% set _ns.lang = _p %}{% endif %}
+  {% endfor %}
+  {% set _seo_lang = _ns.lang %}
+  {# Map code interne -> code BCP-47 pour hreflang / og:locale #}
+  {% set _bcp = {"fr":"fr","en":"en","es":"es","pt":"pt","de":"de","it":"it","jp":"ja","zh":"zh","hi":"hi","ar":"ar","bn":"bn","id":"id","sw":"sw","tl":"fil","tr":"tr"} %}
+  {% set _page_title = (page.title ~ " — " ~ config.site_name) if page.title and not page.is_homepage else config.site_name %}
+  {% set _page_desc = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {% set _canonical = page.canonical_url %}
+  {# Image de partage : l'image sociale dédiée (1200×630) sur l'accueil et les
+     pages transversales ; la vignette de couverture de la langue sur les pages
+     de chapitre. #}
+  {% set _og_image = (config.site_url ~ "assets/og-image.jpg") if page.is_homepage else (config.site_url ~ "assets/covers/thumbs/cover-" ~ _seo_lang ~ ".jpg") %}
+
+  <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ _page_title }}">
+  <meta property="og:description" content="{{ _page_desc }}">
+  <meta property="og:url" content="{{ _canonical }}">
+  <meta property="og:image" content="{{ _og_image }}">
+  <meta property="og:locale" content="{{ _bcp.get(_seo_lang, 'en') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ _page_title }}">
+  <meta name="twitter:description" content="{{ _page_desc }}">
+  <meta name="twitter:image" content="{{ _og_image }}">
+  <meta name="author" content="{{ config.site_author }}">
+  <meta name="keywords" content="Rotary, Rotary Club, disaster response, disaster preparedness, emergency response, Rotary Action Group, DNA-RAG, humanitarian, field guide, catastrophe, réponse aux catastrophes, respuesta ante desastres">
+
+  {# hreflang : versions alternatives d'une page de chapitre du guide. On ne
+     l'émet que pour les pages guide/<lang>/<slug>, en remplaçant le segment
+     langue par chacune des 15 langues (les slugs de fichier diffèrent par
+     langue : on ne peut pas mapper 1:1 de façon fiable ici, donc on se limite
+     à x-default + la page courante pour éviter des liens cassés). #}
+  {% if _canonical %}
+    <link rel="alternate" hreflang="{{ _bcp.get(_seo_lang, 'en') }}" href="{{ _canonical }}">
+    <link rel="alternate" hreflang="x-default" href="{{ config.site_url }}">
+  {% endif %}
+
+  {# JSON-LD : Organization (l'éditeur) sur toutes les pages, + Book sur l'accueil. #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Disaster Field Guide",
+    "url": "{{ config.site_url }}",
+    "logo": "{{ config.site_url }}assets/covers/thumbs/cover-en.jpg",
+    "founder": { "@type": "Person", "name": "Guillaume Bourgogne" },
+    "email": "g.bourgogne.rtn@gmail.com"
+  }
+  </script>
+  {% if page.is_homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Rotary Club Guide — Autonomous Disaster Response",
+    "author": { "@type": "Person", "name": "Guillaume Bourgogne" },
+    "inLanguage": ["fr","en","es","pt","de","it","ja","zh","hi","ar","bn","id","sw","fil","tr"],
+    "about": ["Disaster response","Emergency preparedness","Rotary Club","Humanitarian action"],
+    "url": "{{ config.site_url }}",
+    "image": "{{ config.site_url }}assets/covers/thumbs/cover-en.jpg",
+    "description": "{{ config.site_description }}",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+  }
+  </script>
+  {% endif %}
+{% endblock %}
+
+{# Libellé du bouton imprimer, adapté à la langue de la page. #}
+{% set _print_labels = {
+  "fr": "Imprimer / PDF", "en": "Print / PDF", "es": "Imprimir / PDF",
+  "pt": "Imprimir / PDF", "it": "Stampa / PDF", "de": "Drucken / PDF",
+  "jp": "印刷 / PDF", "zh": "打印 / PDF", "hi": "प्रिंट / PDF", "ar": "طباعة / PDF"
+} %}
+{% set _plang = (page.url.split("/")[2] if page.url.startswith("guides/") and page.url.split("/")|length > 3 else page.url.split("/")[1]) if (page.url and "/" in page.url) else "en" %}
+{% set _print_label = _print_labels.get(_plang, "Print / PDF") %}
+
+{% block content %}
+  {# Pages « Country cards » : portail transversal. On masque la barre latérale
+     gauche (elle affiche sinon le sommaire du guide arabe, dernière branche de
+     l'arbre) et on élargit le contenu. Style injecté uniquement sur ces pages. #}
+  {% if page.url and page.url.startswith("country-cards/") %}
+  <style>
+    /* Desktop uniquement : masquer la colonne latérale gauche et élargir le
+       contenu. Sur mobile/tablette (< 76.25em) cette même sidebar EST le menu
+       de navigation (drawer hamburger) — il ne faut surtout pas la masquer. */
+    @media screen and (min-width: 76.25em) {
+      .md-sidebar--primary { display: none !important; }
+      .md-content { max-width: none; }
+    }
+  </style>
+  {% endif %}
+  {# Navigation précédent/suivant : on ne l'affiche QUE si la page voisine est
+     dans la même langue que la page courante. Sinon, les boutons enjambent les
+     langues (ex. la Préface FR aurait « précédent » = dernière page EN, et une
+     page frontière pointerait vers le guide arabe). On dérive la langue du
+     préfixe d'URL sous « guide/<lang>/… », « toolbox/<lang>/… », etc. #}
+  {% macro _seg_lang(u) %}{% if u and u.startswith("guides/") and u.split("/")|length > 3 %}{{ u.split("/")[1] }}/{{ u.split("/")[2] }}{% elif u and "guide/" in u %}{{ u.split("guide/")[1].split("/")[0] }}{% elif u and "toolbox/" in u %}{{ u.split("toolbox/")[1].split("/")[0].replace(".md","") }}{% else %}∅{% endif %}{% endmacro %}
+  {% set _cur_lang = _seg_lang(page.url) | trim %}
+  {% set _prev_ok = page.previous_page and (_seg_lang(page.previous_page.url) | trim) == _cur_lang and _cur_lang != "∅" %}
+  {% set _next_ok = page.next_page and (_seg_lang(page.next_page.url) | trim) == _cur_lang and _cur_lang != "∅" %}
+  <div class="page-toolbar" aria-label="Page tools">
+    {% if _prev_ok or _next_ok %}
+      <nav class="page-nav-top" aria-label="Chapter navigation">
+        {% if _prev_ok %}
+          <a href="{{ page.previous_page.url | url }}" class="page-nav-top__btn page-nav-top__btn--prev" rel="prev">
+            <span class="page-nav-top__dir">&laquo;</span>
+            <span class="page-nav-top__title">{{ page.previous_page.title }}</span>
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        {% if _next_ok %}
+          <a href="{{ page.next_page.url | url }}" class="page-nav-top__btn page-nav-top__btn--next" rel="next">
+            <span class="page-nav-top__title">{{ page.next_page.title }}</span>
+            <span class="page-nav-top__dir">&raquo;</span>
+          </a>
+        {% else %}
+          <span></span>
+        {% endif %}
+      </nav>
+    {% endif %}
+    <button type="button" class="print-btn" onclick="window.print()" title="{{ _print_label }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      <span class="print-btn__label">{{ _print_label }}</span>
+    </button>
+  </div>
+
+  {{ super() }}
+{% endblock %}
